@@ -1,0 +1,14 @@
+/* Reusable backgrounds. */
+@utility bg-hero {
+  background-color: #2b0914;
+  background-image:
+    radial-gradient(52rem 34rem at 88% -8%, rgb(163 32 63 / 0.55), transparent 62%),
+    radial-gradient(40rem 30rem at -8% 108%, rgb(123 18 48 / 0.65), transparent 60%),
+    linear-gradient(165deg, #3d0918 0%, #2b0914 70%);
+}
+
+@utility bg-closing {
+  background-color: #2b0914;
+  background-image: linear-gradient(110deg, #2b0914 0%, #4f0c20 45%, #2b0914 100%);
+  background-size: 220% 100%;
+}

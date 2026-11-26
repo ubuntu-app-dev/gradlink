@@ -1,0 +1,5 @@
+/* Global stylesheet entry. Imported once by app/globals.css. */
+@import "./tokens.css";
+@import "./animations.css";
+@import "./effects.css";
+@import "./base.css";

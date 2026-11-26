@@ -1,0 +1,72 @@
+/* Design tokens. L-NU's colors are maroon and gray: burgundy leads, warm grays support. */
+:root {
+  --background: #fbfafa;
+  --foreground: #1d1517;
+  --card: #f3f1f1;
+  --card-foreground: #1d1517;
+  --popover: #ffffff;
+  --popover-foreground: #1d1517;
+  --primary: #7b1230;            /* burgundy */
+  --primary-foreground: #ffffff;
+  --secondary: #f3f1f1;
+  --secondary-foreground: #1d1517;
+  --muted: #f3f1f1;
+  --muted-foreground: #6a6064;   /* gray */
+  --accent: #f3f1f1;
+  --accent-foreground: #1d1517;
+  --destructive: #c0261b;
+  --border: #e3dfdf;
+  --input: #e3dfdf;
+  --ring: #7b1230;
+  --radius: 0.75rem;
+
+  --body: #4a4044;
+  --ink: #2b0914;                /* deepest burgundy: hero and closing grounds */
+  --ink-foreground: #fbf4f5;
+  --silver: #d9d4d5;             /* gray accent on dark grounds */
+  --primary-tint: #c8788b;
+  --primary-faint: #ecd3d9;
+  --primary-soft: #f7e6ea;
+  --primary-soft-foreground: #6b0f2a;
+}
+
+@theme inline {
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-body: var(--body);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-silver: var(--silver);
+  --color-primary-tint: var(--primary-tint);
+  --color-primary-faint: var(--primary-faint);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --container-page: 78rem;
+  --shadow-frame: 0 30px 60px -28px rgb(43 9 20 / 0.45), 0 2px 8px rgb(43 9 20 / 0.12);
+  --shadow-chip: 0 10px 24px -10px rgb(43 9 20 / 0.5), 0 1px 3px rgb(43 9 20 / 0.15);
+}

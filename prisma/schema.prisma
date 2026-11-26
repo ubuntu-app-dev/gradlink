@@ -1,0 +1,392 @@
+// The part of the data model that decides "is this person really the graduate?".
+// Written for Prisma 7: the database URL lives in prisma.config.ts (not here), and the generated client goes to ../generated/prisma.
+// Holds the claim tables and the tables the graduate dashboard reads. Add the department and university tables alongside.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  GRADUATE
+  DEPARTMENT_COORDINATOR
+  UNIVERSITY_COORDINATOR
+}
+
+enum AccountStatus {
+  PENDING_EMAIL_VERIFICATION // created, must click the link
+  PENDING_REVIEW             // waiting for a coordinator to confirm identity; cannot sign in
+  ACTIVE
+  DISABLED
+}
+
+/// Whether a graduate record has been taken by an account, and how it was confirmed.
+enum ClaimStatus {
+  UNCLAIMED
+  PENDING_REVIEW
+  CLAIMED
+  REVOKED // a coordinator unlinked a wrongly claimed account
+}
+
+enum ClaimMethod {
+  CODE_EMAIL          // code sent to the email the registrar had on file
+  CODE_SMS            // code sent to the mobile number the registrar had on file
+  COORDINATOR_REVIEW  // a coordinator confirmed it by hand
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ClaimAttemptOutcome {
+  NO_MATCH
+  ALREADY_CLAIMED
+  CODE_SENT
+  CODE_WRONG
+  CODE_VERIFIED
+  REVIEW_REQUESTED
+}
+
+enum DocumentScanStatus {
+  PENDING
+  CLEAN
+  INFECTED // deleted as soon as it is found
+}
+
+model Department {
+  id           String      @id @default(cuid())
+  name         String      @unique
+  active       Boolean     @default(true)
+  programs     Program[]
+  graduates    Graduate[]
+  coordinators User[]
+  announcements Announcement[]
+}
+
+model Program {
+  id           String     @id @default(cuid())
+  name         String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  graduates    Graduate[]
+
+  @@unique([departmentId, name])
+}
+
+model User {
+  id              String        @id @default(cuid())
+  email           String        @unique
+  passwordHash    String
+  role            Role
+  status          AccountStatus
+  emailVerifiedAt DateTime?
+  consentedAt     DateTime? // Data Privacy Act consent given at registration
+  consentVersion  String?   // which privacy notice they agreed to
+  sessionVersion  Int       @default(0) // raised when the password changes, which signs out every other device
+  departmentId    String?   // set for department coordinators
+  department      Department? @relation(fields: [departmentId], references: [id])
+  createdAt       DateTime    @default(now())
+
+  graduate        Graduate?   @relation("GraduateAccount")
+  verifiedClaims  Graduate[]  @relation("ClaimVerifier")
+  reviewsRequested ClaimReview[] @relation("ReviewRequester")
+  reviewsDecided   ClaimReview[] @relation("ReviewDecider")
+  notifications    Notification[]
+  notificationPreference NotificationPreference?
+}
+
+/// A graduate record, loaded by the registrar BEFORE the person has an account.
+model Graduate {
+  id             String     @id @default(cuid())
+  studentNumber  String     @unique
+  firstName      String
+  lastName       String
+  graduationYear Int
+  major          String?
+  programId      String
+  program        Program    @relation(fields: [programId], references: [id])
+  departmentId   String
+  department     Department @relation(fields: [departmentId], references: [id])
+
+  // Contact the registrar holds. Never sent to the browser in full: show it masked (m*****@gmail.com).
+  recordEmail String?
+  recordPhone String?
+
+  claimStatus     ClaimStatus  @default(UNCLAIMED)
+  claimMethod     ClaimMethod?
+  claimedAt       DateTime?
+  claimVerifiedById String?
+  claimVerifiedBy User?        @relation("ClaimVerifier", fields: [claimVerifiedById], references: [id])
+
+  // One record, one account: the unique constraint is what makes a second claim fail.
+  userId String? @unique
+  user   User?   @relation("GraduateAccount", fields: [userId], references: [id])
+
+  attempts ClaimAttempt[]
+  reviews  ClaimReview[]
+
+  profile           GraduateProfile?
+  employmentRecords EmploymentRecord[]
+  surveyAssignments SurveyAssignment[]
+  savedJobs         SavedJob[]
+  eventRegistrations EventRegistration[]
+
+  @@index([claimStatus])
+  @@index([departmentId, claimStatus])
+}
+
+/// Every try at claiming a record. Powers codes, rate limits and the audit trail.
+model ClaimAttempt {
+  id            String              @id @default(cuid())
+  graduateId    String?             // null when nothing matched
+  graduate      Graduate?           @relation(fields: [graduateId], references: [id])
+  studentNumberTried String
+  ip            String?
+  outcome       ClaimAttemptOutcome
+  codeHash      String?             // never store the code itself
+  codeExpiresAt DateTime?
+  codeAttempts  Int                 @default(0) // lock the code after 5 wrong tries
+  createdAt     DateTime            @default(now())
+
+  @@index([ip, createdAt])
+  @@index([studentNumberTried, createdAt])
+}
+
+/// A graduate with no usable contact on file, waiting for a department coordinator.
+model ClaimReview {
+  id            String       @id @default(cuid())
+  graduateId    String
+  graduate      Graduate     @relation(fields: [graduateId], references: [id])
+  requesterId   String
+  requester     User         @relation("ReviewRequester", fields: [requesterId], references: [id])
+  evidenceNote  String?      // optional note from the graduate; no government ID numbers
+  status        ReviewStatus @default(PENDING)
+  decidedById   String?
+  decidedBy     User?        @relation("ReviewDecider", fields: [decidedById], references: [id])
+  decidedAt     DateTime?
+  decisionNote  String?      // shown to the graduate when rejected
+  documents     ClaimDocument[]
+  createdAt     DateTime     @default(now())
+
+  @@index([status, createdAt])
+}
+
+/// A diploma or transcript uploaded to prove a claim. The file lives in PRIVATE object storage; this row only points to it.
+model ClaimDocument {
+  id          String             @id @default(cuid())
+  reviewId    String?            // set when the registration is submitted; unattached uploads are purged after 24 hours
+  review      ClaimReview?       @relation(fields: [reviewId], references: [id])
+  storageKey  String             @unique // random, never contains the student's name or number
+  mimeType    String             // verified from the file's bytes, not trusted from the browser
+  sizeBytes   Int
+  scanStatus  DocumentScanStatus @default(PENDING)
+  uploadedAt  DateTime           @default(now())
+  deleteAfter DateTime?          // decision date + 7 days; a daily job deletes the file once this has passed
+  deletedAt   DateTime?
+
+  @@index([deleteAfter, deletedAt])
+}
+
+/// What the graduate keeps up to date themselves. Name, program and graduation year live on Graduate (the registrar's record).
+model GraduateProfile {
+  id             String   @id @default(cuid())
+  graduateId     String   @unique
+  graduate       Graduate @relation(fields: [graduateId], references: [id])
+  contactNumber  String?
+  address        String?
+  city           String?
+  province       String?
+  photoKey       String?  // later: key of a private storage object, never a public URL
+  photoDataUrl   String?  // for now: a small cropped JPEG (under 150 KB) as a data URL
+  socialLinks    String[]
+  skills         String[]
+  certifications String[]
+  updatedAt      DateTime @updatedAt
+}
+
+/// The statuses of item 10 of the tracer questionnaire.
+enum EmploymentStatusType {
+  EMPLOYED_LOCAL
+  EMPLOYED_ABROAD
+  SELF_EMPLOYED
+  UNEMPLOYED_NEVER_EMPLOYED
+  UNEMPLOYED_PREVIOUSLY_EMPLOYED
+}
+
+enum VerificationLevel {
+  SELF_REPORTED
+  VERIFIED // confirmed by a coordinator or the employer
+}
+
+/// One row per job or status. The current one has isCurrent = true; older ones are the history.
+/// "No record yet" means UNKNOWN. It is never counted as unemployed.
+model EmploymentRecord {
+  id              String               @id @default(cuid())
+  graduateId      String
+  graduate        Graduate             @relation(fields: [graduateId], references: [id])
+  status          EmploymentStatusType
+  employer        String?
+  position        String?
+  employmentType  String?
+  industry        String?
+  location        String?
+  dateHired       DateTime?
+  relatedToDegree Boolean?
+  // Filled from the tracer survey (items 11, 16, 18, 19, 20)
+  timeToFirstJob  String?              // 6m, 1y, 18m, 2y, after-2y
+  positionLevel   String?              // rank-and-file, supervisory, managerial, proprietor, consultant, other
+  sector          String?              // private, government
+  incomeRange     String?              // optional for the graduate; keep it restricted
+  degreeAlignment String?              // underemployed, properly-employed, dis-aligned
+  verification    VerificationLevel    @default(SELF_REPORTED)
+  verifiedAt      DateTime?
+  isCurrent       Boolean              @default(true)
+  endedAt         DateTime?            // set when a newer record replaces this one
+  answers         Json?                // the graduate's own answers (tracer items 10, 15 to 18, 20); labels are read from these
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([graduateId, isCurrent])
+}
+
+enum SurveyStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  SUBMITTED
+  CLOSED
+}
+
+model Survey {
+  id          String             @id @default(cuid())
+  title       String
+  opensAt     DateTime
+  closesAt    DateTime
+  assignments SurveyAssignment[]
+}
+
+model SurveyAssignment {
+  id              String       @id @default(cuid())
+  surveyId        String
+  survey          Survey       @relation(fields: [surveyId], references: [id])
+  graduateId      String
+  graduate        Graduate     @relation(fields: [graduateId], references: [id])
+  status          SurveyStatus @default(NOT_STARTED)
+  progressPercent Int          @default(0)
+  submittedAt     DateTime?
+  response        SurveyResponse?
+
+  @@unique([surveyId, graduateId])
+}
+
+/// The answers to one tracer survey, keyed by question id (see data/tracer-questionnaire.ts).
+model SurveyResponse {
+  id           String           @id @default(cuid())
+  assignmentId String           @unique
+  assignment   SurveyAssignment @relation(fields: [assignmentId], references: [id])
+  answers      Json
+  startedAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  submittedAt  DateTime?
+}
+
+enum AnnouncementScope {
+  UNIVERSITY
+  DEPARTMENT
+}
+
+model Announcement {
+  id           String            @id @default(cuid())
+  title        String
+  body         String
+  scope        AnnouncementScope
+  departmentId String?           // set when scope is DEPARTMENT
+  department   Department?       @relation(fields: [departmentId], references: [id])
+  publishedAt  DateTime          @default(now())
+
+  @@index([scope, publishedAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+model JobPosting {
+  id       String     @id @default(cuid())
+  title    String
+  company  String
+  location String
+  industry String
+  applyUrl String
+  postedAt DateTime   @default(now())
+  active   Boolean    @default(true)
+  saved    SavedJob[]
+
+  @@index([active, postedAt])
+}
+
+model SavedJob {
+  graduateId String
+  graduate   Graduate   @relation(fields: [graduateId], references: [id], onDelete: Cascade)
+  jobId      String
+  job        JobPosting @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  createdAt  DateTime   @default(now())
+
+  @@id([graduateId, jobId])
+}
+
+model AlumniEvent {
+  id            String              @id @default(cuid())
+  title         String
+  startsAt      DateTime
+  venue         String
+  description   String
+  registrations EventRegistration[]
+
+  @@index([startsAt])
+}
+
+model EventRegistration {
+  graduateId String
+  graduate   Graduate    @relation(fields: [graduateId], references: [id], onDelete: Cascade)
+  eventId    String
+  event      AlumniEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt  DateTime    @default(now())
+
+  @@id([graduateId, eventId])
+}
+
+model NotificationPreference {
+  userId        String  @id
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  surveys       Boolean @default(true)
+  announcements Boolean @default(true)
+  jobs          Boolean @default(false)
+  events        Boolean @default(true)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String   // e.g. "claim.approved", "claim.revoked", "login.failed"
+  entity    String
+  entityId  String?
+  meta      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([actorId, createdAt])
+}
