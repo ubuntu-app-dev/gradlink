@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { SettingsView } from "@/components/graduate/department-settings-view"
+import { AccountSettings } from "@/components/coordinator/account-settings"
 import { PageSkeleton } from "@/components/graduate/page-skeleton"
 
 export const metadata: Metadata = { title: "Settings | Department Coordinator" }
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Settings | Department Coordinator" }
 export default function Page() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <SettingsView />
+      <AccountSettings role="department" />
     </Suspense>
   )
 }

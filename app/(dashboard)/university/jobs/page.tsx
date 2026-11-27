@@ -1,14 +1,13 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { UniversityJobsManagementClient } from "@/components/graduate/university-jobs-view"
+import { JobsManager } from "@/components/coordinator/jobs-manager"
 import { PageSkeleton } from "@/components/graduate/page-skeleton"
 import { getUniversityJobsAction } from "@/lib/university/university-actions"
 
-export const metadata: Metadata = { title: "Job Opportunities | University Coordinator" }
+export const metadata: Metadata = { title: "Job opportunities | University Coordinator" }
 
 async function JobsContent() {
-  const result = await getUniversityJobsAction()
-  return <UniversityJobsManagementClient initialData={result} />
+  return <JobsManager role="university" initialData={await getUniversityJobsAction()} />
 }
 
 export default function Page() {

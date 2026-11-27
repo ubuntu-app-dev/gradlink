@@ -156,13 +156,20 @@ export type GraduateActionResult =
 export type DepartmentDashboardStats = {
   pendingClaims: number;
   activeGraduates: number;
+  totalGraduates: number;
   submittedSurveys: number;
   totalSurveys: number;
   responseRate: number;
+  /** This department's jobs and announcements waiting for the university coordinator. */
+  postsAwaitingApproval: number;
+  /** …and the ones sent back with a reason. */
+  postsRejected: number;
 };
 
 export type DepartmentDashboardData = {
+  departmentName: string;
   stats: DepartmentDashboardStats;
+  waitingClaims: { id: string; fullName: string; program: string; graduationYear: number; submittedAt: string }[];
   recentAnnouncements: Announcement[];
 };
 

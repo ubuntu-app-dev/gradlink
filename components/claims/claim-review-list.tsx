@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Check, FileText, X } from "lucide-react";
+import { Check, ClipboardCheck, FileText, X } from "lucide-react";
 import { TextAreaField } from "@/components/auth/text-area-field";
 import { FormAlert } from "@/components/auth/form-alert";
 import { decideClaimAction, openDiplomaAction } from "@/lib/claims/actions";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/dashboard/panel";
+import { Pagination, useClientPage } from "@/components/ui/pagination";
 import type { PendingClaim } from "@/types/claims";
 
 type Decision = "approved" | "rejected";
@@ -39,6 +42,7 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
   const [error, setError] = useState<string | null>(null);
 
   const waiting = initial.filter((c) => !decided[c.id]).length;
+  const { rows: pageRows, bind: pager } = useClientPage(initial, 5);
   const lengthOf = (id: string) => {
     const claim = initial.find((c) => c.id === id);
     return claim ? checklistFor(claim).length : 0;
@@ -86,17 +90,20 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
 
   return (
     <div>
-      <p aria-live="polite" className="mb-6 text-lg text-body">
-        {waiting === 0 ? (
-          "All caught up. No claims are waiting."
-        ) : (
-          <>
-            <b className="font-semibold text-foreground">{waiting}</b>{" "}
-            {waiting === 1 ? "graduate is" : "graduates are"} waiting for you to
-            confirm their identity.
-          </>
-        )}
-      </p>
+      {waiting === 0 ? (
+        <div aria-live="polite" className={initial.length ? "mb-6" : undefined}>
+          <EmptyState
+            icon={ClipboardCheck}
+            title="All caught up"
+            description="When a graduate registers for their record, their claim appears here for you to confirm."
+          />
+        </div>
+      ) : (
+        <p aria-live="polite" className="mb-6 flex items-center gap-2 text-body">
+          <Badge tone="warning" dot>{waiting} waiting</Badge>
+          {waiting === 1 ? "A graduate is" : "Graduates are"} waiting for you to confirm it&apos;s really them.
+        </p>
+      )}
       {error && (
         <div className="mb-5">
           <FormAlert>{error}</FormAlert>
@@ -104,7 +111,7 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
       )}
 
       <ul className="m-0 list-none space-y-4 p-0">
-        {initial.map((c, i) => {
+        {pageRows.map((c, i) => {
           const result = decided[c.id];
           return (
             <li
@@ -306,6 +313,7 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
           );
         })}
       </ul>
+      {initial.length > 5 && <Pagination {...pager} noun="claims" className="mt-6" />}
     </div>
   );
 }

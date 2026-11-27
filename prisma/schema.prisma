@@ -155,6 +155,9 @@ model Graduate {
 
   @@index([claimStatus])
   @@index([departmentId, claimStatus])
+  // Coordinator tables page through graduates sorted by name, whole university or one department.
+  @@index([lastName, firstName])
+  @@index([departmentId, lastName, firstName])
 }
 
 /// Every try at claiming a record. Powers codes, rate limits and the audit trail.

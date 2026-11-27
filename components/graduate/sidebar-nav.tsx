@@ -39,28 +39,35 @@ const iconMap: Record<NavIconKey, React.ComponentType<{ className?: string }>> =
   check: ShieldCheck,
 };
 
+/**
+ * The portal's main navigation. `badges` maps an href to a count shown beside it (pending claims, approvals),
+ * so coordinators see what's waiting from any page.
+ */
 export function SidebarNav({
   items,
   onNavigate,
+  label = "Main",
+  badges,
 }: {
   items: (GraduateNavItem | DepartmentNavItem)[];
   onNavigate?: () => void;
+  label?: string;
+  badges?: Record<string, number>;
 }) {
   const pathname = usePathname();
+  // The root of each portal (/graduate, /department, /university) is active only on its own page.
+  const roots = new Set(items.map((i) => i.href).filter((h) => h.split("/").length === 2));
 
   const activeHref = items
-    .filter(
-      (i) =>
-        pathname === i.href ||
-        (i.href !== "/graduate" && pathname.startsWith(`${i.href}/`)),
-    )
+    .filter((i) => pathname === i.href || (!roots.has(i.href) && pathname.startsWith(`${i.href}/`)))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
-    <nav aria-label="Graduate" className="space-y-1">
+    <nav aria-label={label} className="space-y-1">
       {items.map(({ label, href, icon }) => {
         const Icon = iconMap[icon];
         const active = href === activeHref;
+        const count = badges?.[href] ?? 0;
 
         return (
           <Link
@@ -79,7 +86,13 @@ export function SidebarNav({
               className={cn("size-[18px]", active && "text-primary")}
               aria-hidden="true"
             />
-            {label}
+            <span className="flex-1">{label}</span>
+            {count > 0 && (
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground tabular-nums">
+                {count > 99 ? "99+" : count}
+                <span className="sr-only"> waiting</span>
+              </span>
+            )}
           </Link>
         );
       })}

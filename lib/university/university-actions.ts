@@ -25,6 +25,7 @@ import type { ApprovalsResult, DecideResult } from "@/lib/university/university-
 import type { CoordinatorsResult, IssuedPasswordResult, SimpleResult } from "@/lib/university/university-coordinators-service";
 import type { PreviewResult, CommitResult } from "@/lib/university/university-import-service";
 import { passwordChangeSchema } from "@/lib/graduate/graduate-schemas";
+import { employmentQuerySchema, graduateQuerySchema, parseQuery, type SearchParams } from "@/lib/coordinator/list-query";
 import { announcementInputSchema, announcementUpdateSchema, firstIssue, idSchema, jobInputSchema, jobUpdateSchema, reviewDecisionSchema } from "@/lib/posts/schemas";
 
 /*
@@ -70,8 +71,8 @@ export async function getUniversityAnalyticsAction(): Promise<UniversityAnalytic
   return getUniversityAnalytics();
 }
 
-export async function getUniversityEmploymentReportsAction(): Promise<EmploymentReportsResult> {
-  return getUniversityEmploymentReports();
+export async function getUniversityEmploymentReportsAction(params: SearchParams = {}): Promise<EmploymentReportsResult> {
+  return getUniversityEmploymentReports(parseQuery(employmentQuerySchema, params));
 }
 
 /* ───────── announcements ───────── */
@@ -273,8 +274,8 @@ export async function resetDepartmentCoordinatorPasswordAction(id: string): Prom
 
 /* ───────── graduates and the registrar import ───────── */
 
-export async function getUniversityGraduatesAction(): Promise<GraduatesResult> {
-  return getUniversityGraduates();
+export async function getUniversityGraduatesAction(params: SearchParams = {}): Promise<GraduatesResult> {
+  return getUniversityGraduates(parseQuery(graduateQuerySchema, params));
 }
 
 export async function previewGraduateImportAction(csv: string): Promise<PreviewResult> {

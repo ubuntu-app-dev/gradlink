@@ -1,20 +1,14 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { UniversitySettingsView } from "@/components/graduate/university-settings-view"
+import { AccountSettings } from "@/components/coordinator/account-settings"
 import { PageSkeleton } from "@/components/graduate/page-skeleton"
-import { getUniversitySettingsAction } from "@/lib/university/university-actions"
 
-export const metadata: Metadata = { title: "Account Settings | University Coordinator" }
-
-async function SettingsContent() {
-  const result = await getUniversitySettingsAction()
-  return <UniversitySettingsView initialData={result} />
-}
+export const metadata: Metadata = { title: "Settings | University Coordinator" }
 
 export default function Page() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <SettingsContent />
+      <AccountSettings role="university" />
     </Suspense>
   )
 }

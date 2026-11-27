@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { changeCoordinatorPasswordAction } from "@/lib/department/department-actions";
+import { changeCoordinatorPasswordAction as changeDepartment } from "@/lib/department/department-actions";
+import { changeCoordinatorPasswordAction as changeUniversity } from "@/lib/university/university-actions";
 import { PasswordField } from "@/components/auth/password-field";
 import { PasswordStrength } from "@/components/auth/password-strength";
 import { passwordChangeSchema } from "@/lib/graduate/graduate-schemas";
-import { SaveBar, useSave } from "./save-controls";
+import { SaveBar, useSave } from "@/components/graduate/save-controls";
 
-/** Change-password form for department coordinators (client side; the server re-validates). */
-export function PasswordForm({ demoHint }: { demoHint?: string }) {
+/** Change-password form for either coordinator role (checked here for quick feedback; the server re-validates). */
+export function CoordinatorPasswordForm({ role }: { role: "department" | "university" }) {
+  const change = role === "department" ? changeDepartment : changeUniversity;
   const [v, setV] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const { state, run, fail } = useSave();
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: e.target.value });
@@ -20,7 +22,7 @@ export function PasswordForm({ demoHint }: { demoHint?: string }) {
         e.preventDefault();
         const p = passwordChangeSchema.safeParse(v);
         if (!p.success) return fail("Check the highlighted fields.", Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.message]).reverse()));
-        if (await run(() => changeCoordinatorPasswordAction(v), "Password changed.")) {
+        if (await run(() => change(v), "Password changed. Other devices were signed out.")) {
           setV({ currentPassword: "", newPassword: "", confirmPassword: "" });
         }
       }}
@@ -31,7 +33,6 @@ export function PasswordForm({ demoHint }: { demoHint?: string }) {
         autoComplete="current-password"
         value={v.currentPassword}
         onChange={set("currentPassword")}
-        hint={demoHint}
         error={state.errors?.currentPassword}
       />
       <div className="space-y-3">

@@ -1,7 +1,8 @@
 import "server-only";
-import { requireUniversityCoordinator, type CoordinatorSession } from "@/lib/auth/session";
+import { requireUniversityCoordinator } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
-import { countPendingApprovals } from "./university-approvals-service";
+import { shortDate } from "@/lib/format/relative-time";
+import type { Announcement } from "@/types/graduate";
 
 export type UniversityDashboardStats = {
   totalDepartments: number;
@@ -9,16 +10,30 @@ export type UniversityDashboardStats = {
   totalGraduates: number;
   activeGraduates: number;
   pendingClaims: number;
-  totalEvents: number;
-  totalJobPostings: number;
-  totalAnnouncements: number;
+  upcomingEvents: number;
+  activeJobs: number;
   /** Department jobs and announcements waiting for the university coordinator. */
   pendingApprovals: number;
+  /** Active departments with no active coordinator: nobody can approve their graduates' claims. */
+  departmentsWithoutCoordinator: number;
 };
+
+export type DepartmentSummary = {
+  id: string;
+  name: string;
+  graduates: number;
+  claimed: number;
+  pendingClaims: number;
+  coordinators: number;
+};
+
+export type ApprovalPreview = { id: string; kind: "job" | "announcement"; title: string; departmentName: string; submittedAt: string };
 
 export type UniversityDashboardData = {
   stats: UniversityDashboardStats;
-  recentAnnouncements: { id: string; title: string; dateLabel: string; excerpt: string }[];
+  approvals: ApprovalPreview[];
+  departments: DepartmentSummary[];
+  recentAnnouncements: Announcement[];
 };
 
 export type DashboardResult =
@@ -27,78 +42,121 @@ export type DashboardResult =
 
 const LOAD_FAILED = "We couldn't load this right now. Please try again in a moment.";
 
-async function load(fn: (me: CoordinatorSession) => Promise<UniversityDashboardData>): Promise<DashboardResult> {
-  const me = await requireUniversityCoordinator();
-  try {
-    return { ok: true, data: await fn(me) };
-  } catch (error) {
-    console.error("[university] load failed", error);
-    return { ok: false, message: LOAD_FAILED };
-  }
-}
-
 async function getDashboardData(): Promise<UniversityDashboardData> {
+  const now = new Date();
+  const pendingJobWhere = { departmentId: { not: null }, approvalStatus: "PENDING" as const };
+  const pendingAnnWhere = { scope: "DEPARTMENT" as const, approvalStatus: "PENDING" as const, archivedAt: null };
+
   const [
-    totalDepartmentsCount,
-    activeDepartmentsCount,
-    totalGraduatesCount,
-    activeGraduatesCount,
-    pendingClaimsCount,
-    totalEventsCount,
-    totalJobPostingsCount,
-    totalAnnouncementsCount,
+    totalDepartments,
+    activeDepartments,
+    totalGraduates,
+    activeGraduates,
+    pendingClaims,
+    upcomingEvents,
+    activeJobs,
+    pendingJobs,
+    pendingAnns,
+    departments,
+    claimedByDept,
+    pendingByDept,
     recentAnnouncements,
-    pendingApprovalsCount,
   ] = await Promise.all([
-    // Total departments
     prisma.department.count(),
-    // Active departments
     prisma.department.count({ where: { active: true } }),
-    // Total graduates
     prisma.graduate.count(),
-    // Active graduates (claimed and verified)
-    prisma.graduate.count({
-      where: {
-        claimStatus: "CLAIMED",
-        user: { status: "ACTIVE" },
+    prisma.graduate.count({ where: { claimStatus: "CLAIMED", user: { status: "ACTIVE" } } }),
+    prisma.claimReview.count({ where: { status: "PENDING" } }),
+    prisma.alumniEvent.count({ where: { startsAt: { gte: now } } }),
+    prisma.jobPosting.count({ where: { active: true, approvalStatus: "APPROVED" } }),
+    prisma.jobPosting.findMany({
+      where: pendingJobWhere,
+      orderBy: { updatedAt: "asc" },
+      take: 4,
+      select: { id: true, title: true, updatedAt: true, department: { select: { name: true } } },
+    }),
+    prisma.announcement.findMany({
+      where: pendingAnnWhere,
+      orderBy: { updatedAt: "asc" },
+      take: 4,
+      select: { id: true, title: true, updatedAt: true, department: { select: { name: true } } },
+    }),
+    prisma.department.findMany({
+      where: { active: true },
+      orderBy: { name: "asc" },
+      select: {
+        id: true,
+        name: true,
+        _count: {
+          select: {
+            graduates: true,
+            coordinators: { where: { role: "DEPARTMENT_COORDINATOR", status: "ACTIVE" } },
+          },
+        },
       },
     }),
-    // Pending claims
-    prisma.claimReview.count({ where: { status: "PENDING" } }),
-    // Total events
-    prisma.alumniEvent.count(),
-    // Total job postings
-    prisma.jobPosting.count(),
-    // Total announcements
-    prisma.announcement.count({ where: { scope: "UNIVERSITY" } }),
-    // Recent announcements
+    prisma.graduate.groupBy({ by: ["departmentId"], where: { claimStatus: "CLAIMED" }, _count: { _all: true } }),
+    prisma.graduate.groupBy({ by: ["departmentId"], where: { claimStatus: "PENDING_REVIEW" }, _count: { _all: true } }),
     prisma.announcement.findMany({
-      where: { scope: "UNIVERSITY", archivedAt: null, publishedAt: { not: null } },
+      where: { scope: "UNIVERSITY", archivedAt: null, approvalStatus: "APPROVED", publishedAt: { lte: now } },
       orderBy: { publishedAt: "desc" },
-      take: 5,
+      take: 4,
     }),
-    countPendingApprovals(),
   ]);
+
+  const [pendingJobCount, pendingAnnCount] = await Promise.all([
+    prisma.jobPosting.count({ where: pendingJobWhere }),
+    prisma.announcement.count({ where: pendingAnnWhere }),
+  ]);
+  const claimed = new Map(claimedByDept.map((g) => [g.departmentId, g._count._all]));
+  const pending = new Map(pendingByDept.map((g) => [g.departmentId, g._count._all]));
+
+  const approvals: ApprovalPreview[] = [
+    ...pendingJobs.map((j) => ({ id: j.id, kind: "job" as const, title: j.title, departmentName: j.department?.name ?? "—", submittedAt: j.updatedAt.toISOString() })),
+    ...pendingAnns.map((a) => ({ id: a.id, kind: "announcement" as const, title: a.title, departmentName: a.department?.name ?? "—", submittedAt: a.updatedAt.toISOString() })),
+  ]
+    .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
+    .slice(0, 4);
+
+  const summaries = departments.map((d) => ({
+    id: d.id,
+    name: d.name,
+    graduates: d._count.graduates,
+    claimed: claimed.get(d.id) ?? 0,
+    pendingClaims: pending.get(d.id) ?? 0,
+    coordinators: d._count.coordinators,
+  }));
 
   return {
     stats: {
-      totalDepartments: totalDepartmentsCount,
-      activeDepartments: activeDepartmentsCount,
-      totalGraduates: totalGraduatesCount,
-      activeGraduates: activeGraduatesCount,
-      pendingClaims: pendingClaimsCount,
-      totalEvents: totalEventsCount,
-      totalJobPostings: totalJobPostingsCount,
-      totalAnnouncements: totalAnnouncementsCount,
-      pendingApprovals: pendingApprovalsCount,
+      totalDepartments,
+      activeDepartments,
+      totalGraduates,
+      activeGraduates,
+      pendingClaims,
+      upcomingEvents,
+      activeJobs,
+      pendingApprovals: pendingJobCount + pendingAnnCount,
+      departmentsWithoutCoordinator: summaries.filter((d) => d.coordinators === 0).length,
     },
+    approvals,
+    departments: summaries,
     recentAnnouncements: recentAnnouncements.map((a) => ({
       id: a.id,
       title: a.title,
-      dateLabel: a.publishedAt ? a.publishedAt.toISOString().split("T")[0] : "Draft",
+      source: "University",
+      dateLabel: a.publishedAt ? shortDate(a.publishedAt) : "Draft",
       excerpt: a.body.length > 160 ? `${a.body.slice(0, 157)}…` : a.body,
     })),
   };
 }
 
-export const getUniversityDashboard = () => load(getDashboardData);
+export async function getUniversityDashboard(): Promise<DashboardResult> {
+  await requireUniversityCoordinator();
+  try {
+    return { ok: true, data: await getDashboardData() };
+  } catch (error) {
+    console.error("[university] load dashboard failed", error);
+    return { ok: false, message: LOAD_FAILED };
+  }
+}

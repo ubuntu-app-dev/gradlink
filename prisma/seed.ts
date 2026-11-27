@@ -18,6 +18,7 @@ import type { Prisma } from "../generated/prisma/client";
 import { tracerQuestionnaire } from "../data/tracer-questionnaire";
 import { employmentColumns } from "../lib/graduate/employment-mapping";
 import { requiredProgress, validateAll } from "../lib/surveys/survey-logic";
+import { ROSTER_PER_DEPARTMENT, seedRoster } from "./seed-roster";
 
 const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!connectionString)
@@ -708,6 +709,16 @@ async function main() {
     },
   });
 
+  /* ── a larger roster: 40 graduates per department ── */
+  const roster = await seedRoster(prisma, {
+    departments: [cics, nursing, pharmacy],
+    passwordHash,
+    surveyId: s2026.id,
+  });
+
+  console.log(`\nRoster: ${ROSTER_PER_DEPARTMENT} graduates per department (student numbers YYYY-D###, emails first.last.D###@gradlink.test):`);
+  for (const r of roster)
+    console.log(`  ${r.department.padEnd(46)} ${r.claimed} claimed · ${r.pending} waiting for approval · ${r.unclaimed} not claimed yet`);
   console.log(
     "\nSeeded 3 graduates + 3 department coordinators + 1 university coordinator. Sign in at /login with password " + PASSWORD + "\n",
   );

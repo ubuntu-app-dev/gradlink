@@ -1,9 +1,5 @@
-import { UniversityShell } from "@/components/graduate/university-shell";
+import { CoordinatorShell } from "@/components/coordinator/coordinator-shell";
 
-export default function UniversityLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <UniversityShell>{children}</UniversityShell>;
+export default function UniversityLayout({ children }: { children: React.ReactNode }) {
+  return <CoordinatorShell role="university">{children}</CoordinatorShell>;
 }

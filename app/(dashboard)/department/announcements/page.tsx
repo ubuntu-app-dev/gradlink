@@ -1,14 +1,13 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { AnnouncementsManagementClient } from "@/components/graduate/department-announcements-view"
+import { AnnouncementsManager } from "@/components/coordinator/announcements-manager"
 import { PageSkeleton } from "@/components/graduate/page-skeleton"
 import { getDepartmentAnnouncementsAction } from "@/lib/department/department-actions"
 
 export const metadata: Metadata = { title: "Announcements | Department Coordinator" }
 
 async function AnnouncementsContent() {
-  const result = await getDepartmentAnnouncementsAction()
-  return <AnnouncementsManagementClient initialData={result} />
+  return <AnnouncementsManager role="department" initialData={await getDepartmentAnnouncementsAction()} />
 }
 
 export default function Page() {

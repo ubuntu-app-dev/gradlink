@@ -1,14 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { UniversityEventsManagementClient } from "@/components/graduate/university-events-view";
+import { EventsManager } from "@/components/coordinator/events-manager";
 import { PageSkeleton } from "@/components/graduate/page-skeleton";
 import { getUniversityEventsAction } from "@/lib/university/university-actions";
 
+export const metadata: Metadata = { title: "Alumni events | University Coordinator" };
+
 async function EventsContent() {
-  const result = await getUniversityEventsAction();
-  return <UniversityEventsManagementClient initialData={result} />;
+  return <EventsManager role="university" initialData={await getUniversityEventsAction()} />;
 }
 
-export default function UniversityEventsPage() {
+export default function Page() {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <EventsContent />

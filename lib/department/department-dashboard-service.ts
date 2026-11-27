@@ -1,6 +1,7 @@
 import "server-only";
 import { requireDepartmentCoordinator, type CoordinatorSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
+import { shortDate } from "@/lib/format/relative-time";
 import type { DepartmentDashboardData } from "@/types/graduate";
 
 export type DashboardResult =
@@ -27,70 +28,78 @@ async function getDashboardData(me: CoordinatorSession): Promise<DepartmentDashb
     throw new Error("Department ID not found for coordinator");
   }
 
+  const notArchived = { archivedAt: null };
   const [
+    department,
     pendingClaimsCount,
     activeGraduatesCount,
+    totalGraduatesCount,
     submittedSurveysCount,
     totalSurveysCount,
+    pendingJobs,
+    pendingAnnouncements,
+    rejectedJobs,
+    rejectedAnnouncements,
+    waitingClaims,
     recentAnnouncements,
   ] = await Promise.all([
-    // Pending claims for this department
-    prisma.claimReview.count({
-      where: {
-        graduate: { departmentId },
-        status: "PENDING",
+    prisma.department.findUnique({ where: { id: departmentId }, select: { name: true } }),
+    prisma.claimReview.count({ where: { graduate: { departmentId }, status: "PENDING" } }),
+    prisma.graduate.count({ where: { departmentId, claimStatus: "CLAIMED", user: { status: "ACTIVE" } } }),
+    prisma.graduate.count({ where: { departmentId } }),
+    prisma.surveyAssignment.count({ where: { graduate: { departmentId }, status: "SUBMITTED" } }),
+    prisma.surveyAssignment.count({ where: { graduate: { departmentId } } }),
+    prisma.jobPosting.count({ where: { departmentId, approvalStatus: "PENDING" } }),
+    prisma.announcement.count({ where: { departmentId, scope: "DEPARTMENT", approvalStatus: "PENDING", ...notArchived } }),
+    prisma.jobPosting.count({ where: { departmentId, approvalStatus: "REJECTED" } }),
+    prisma.announcement.count({ where: { departmentId, scope: "DEPARTMENT", approvalStatus: "REJECTED", ...notArchived } }),
+    prisma.claimReview.findMany({
+      where: { graduate: { departmentId }, status: "PENDING" },
+      orderBy: { createdAt: "asc" },
+      take: 5,
+      select: {
+        id: true,
+        createdAt: true,
+        graduate: { select: { firstName: true, lastName: true, graduationYear: true, program: { select: { name: true } } } },
       },
     }),
-    // Active graduates in this department
-    prisma.graduate.count({
-      where: {
-        departmentId,
-        claimStatus: "CLAIMED",
-        user: { status: "ACTIVE" },
-      },
-    }),
-    // Submitted surveys this period
-    prisma.surveyAssignment.count({
-      where: {
-        graduate: { departmentId },
-        status: "SUBMITTED",
-      },
-    }),
-    // Total surveys assigned this period
-    prisma.surveyAssignment.count({
-      where: {
-        graduate: { departmentId },
-      },
-    }),
-    // Recent announcements for this department
+    // What graduates of this department currently see.
     prisma.announcement.findMany({
       where: {
-        OR: [
-          { scope: "UNIVERSITY" },
-          { scope: "DEPARTMENT", departmentId },
-        ],
+        approvalStatus: "APPROVED",
+        publishedAt: { lte: new Date() },
+        ...notArchived,
+        OR: [{ scope: "UNIVERSITY" }, { scope: "DEPARTMENT", departmentId }],
       },
       orderBy: { publishedAt: "desc" },
-      take: 5,
+      take: 4,
     }),
   ]);
 
   return {
+    departmentName: department?.name ?? "Your department",
     stats: {
       pendingClaims: pendingClaimsCount,
       activeGraduates: activeGraduatesCount,
+      totalGraduates: totalGraduatesCount,
       submittedSurveys: submittedSurveysCount,
       totalSurveys: totalSurveysCount,
-      responseRate:
-        totalSurveysCount > 0
-          ? Math.round((submittedSurveysCount / totalSurveysCount) * 100)
-          : 0,
+      responseRate: totalSurveysCount > 0 ? Math.round((submittedSurveysCount / totalSurveysCount) * 100) : 0,
+      postsAwaitingApproval: pendingJobs + pendingAnnouncements,
+      postsRejected: rejectedJobs + rejectedAnnouncements,
     },
+    waitingClaims: waitingClaims.map((c) => ({
+      id: c.id,
+      fullName: `${c.graduate.firstName} ${c.graduate.lastName}`,
+      program: c.graduate.program.name,
+      graduationYear: c.graduate.graduationYear,
+      submittedAt: c.createdAt.toISOString(),
+    })),
     recentAnnouncements: recentAnnouncements.map((a) => ({
       id: a.id,
       title: a.title,
       source: a.scope === "UNIVERSITY" ? "University" : "Department",
-      dateLabel: a.publishedAt ? a.publishedAt.toISOString().split("T")[0] : "Draft",
+      dateLabel: a.publishedAt ? shortDate(a.publishedAt) : "Draft",
       excerpt: a.body.length > 160 ? `${a.body.slice(0, 157)}…` : a.body,
     })),
   };

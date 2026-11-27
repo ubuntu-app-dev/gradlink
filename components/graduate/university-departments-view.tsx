@@ -11,9 +11,10 @@ export async function UniversityDepartmentsView() {
   ]);
 
   return (
-    <div className="max-w-5xl">
+    <div>
       <PageHeader
-        title="Departments & Coordinators"
+        eyebrow="Organization"
+        title="Departments"
         description="Add departments and create their coordinator accounts. Only you can create department coordinator accounts; there is no public sign-up for them."
       />
       {!departments.ok ? (

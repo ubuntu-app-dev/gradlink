@@ -7,6 +7,9 @@ import { Briefcase, Check, Megaphone, X } from "lucide-react";
 import { decideApprovalAction } from "@/lib/university/university-actions";
 import type { ApprovalItem, ApprovalsResult } from "@/lib/university/university-approvals-service";
 import { ApprovalBadge } from "@/components/shared/approval-badge";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "@/components/ui/feedback";
+import { EmptyState } from "@/components/dashboard/panel";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { LoadNotice, PageHeader } from "./page-header";
@@ -21,21 +24,27 @@ function PendingCard({ item, onDone }: { item: ApprovalItem; onDone: (id: string
     start(async () => {
       setError(null);
       const result = await decideApprovalAction({ id: item.id, kind: item.kind, decision, note: note.trim() || undefined });
-      if (result.ok) onDone(item.id);
+      if (result.ok) {
+        toast.success(decision === "approve" ? `“${item.title}” is now visible to graduates.` : "Sent back to the department with your reason.");
+        onDone(item.id);
+      }
       else setError(result.message);
     });
 
   const Icon = item.kind === "job" ? Briefcase : Megaphone;
 
   return (
-    <article className="rounded-2xl border bg-white p-5">
-      <div className="flex flex-wrap items-start gap-3">
-        <Icon className="mt-1 h-4 w-4 text-muted-foreground" aria-hidden />
+    <article className="rounded-2xl border bg-white p-5 sm:p-6">
+      <div className="flex flex-wrap items-start gap-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+          <Icon className="size-5" aria-hidden />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {item.kind === "job" ? "Job posting" : "Announcement"} · {item.departmentName}
-          </p>
-          <h3 className="mt-1 font-medium">{item.title}</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="brand">{item.departmentName}</Badge>
+            <span className="text-xs text-muted-foreground">{item.kind === "job" ? "Job posting" : "Announcement"}</span>
+          </div>
+          <h3 className="mt-2 text-lg font-medium tracking-tight">{item.title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Submitted by {item.submittedBy} on {format(new Date(item.submittedAt), "MMM d, yyyy 'at' h:mm a")}
             {item.kind === "announcement" &&
@@ -46,7 +55,7 @@ function PendingCard({ item, onDone }: { item: ApprovalItem; onDone: (id: string
         </div>
       </div>
 
-      <div className="mt-4 rounded-lg bg-muted/50 p-4 text-sm">
+      <div className="mt-4 rounded-xl bg-muted/60 p-4 text-sm sm:ml-15">
         <p className="whitespace-pre-wrap">{item.summary}</p>
         {item.applyUrl && (
           <p className="mt-2 break-all">
@@ -62,20 +71,20 @@ function PendingCard({ item, onDone }: { item: ApprovalItem; onDone: (id: string
           <Textarea id={`note-${item.id}`} value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} placeholder="e.g. The application link is broken; please check it." />
         </div>
       )}
-      {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
 
       <div className="mt-4 flex flex-wrap justify-end gap-2">
         {rejecting ? (
           <>
-            <Button variant="outline" onClick={() => { setRejecting(false); setNote(""); }} disabled={pending}>Cancel</Button>
-            <Button variant="destructive" onClick={() => decide("reject")} disabled={pending || !note.trim()}>
-              <X className="mr-2 h-4 w-4" />{pending ? "Rejecting…" : "Reject"}
+            <Button variant="outline" size="pill" onClick={() => { setRejecting(false); setNote(""); }} disabled={pending}>Cancel</Button>
+            <Button size="pill" className="bg-danger text-white hover:bg-danger/90" onClick={() => decide("reject")} disabled={pending || !note.trim()}>
+              <X className="size-4" />{pending ? "Sending…" : "Send back with reason"}
             </Button>
           </>
         ) : (
           <>
-            <Button variant="outline" onClick={() => setRejecting(true)} disabled={pending}><X className="mr-2 h-4 w-4" />Reject…</Button>
-            <Button onClick={() => decide("approve")} disabled={pending}><Check className="mr-2 h-4 w-4" />{pending ? "Approving…" : "Approve"}</Button>
+            <Button variant="outline" size="pill" onClick={() => setRejecting(true)} disabled={pending}><X className="size-4" />Reject…</Button>
+            <Button size="pill" onClick={() => decide("approve")} disabled={pending}><Check className="size-4" />{pending ? "Approving…" : "Approve and publish"}</Button>
           </>
         )}
       </div>
@@ -91,8 +100,9 @@ export function ApprovalsView({ initialData }: { initialData: ApprovalsResult })
   const pending = initialData.pending.filter((p) => !decided.has(`${p.kind}:${p.id}`));
 
   return (
-    <div className="max-w-5xl">
+    <div>
       <PageHeader
+        eyebrow="Review queue"
         title="Approvals"
         description="Job postings and announcements from department coordinators. Graduates only see them once you approve them. An edited post comes back here for another review."
       />
@@ -100,7 +110,7 @@ export function ApprovalsView({ initialData }: { initialData: ApprovalsResult })
       <section aria-labelledby="pending-heading">
         <h2 id="pending-heading" className="mb-4 text-lg font-medium">Waiting for review ({pending.length})</h2>
         {pending.length === 0 ? (
-          <p className="rounded-2xl bg-muted p-6 text-body">Nothing to review. New department posts will appear here.</p>
+          <EmptyState icon={Check} title="All caught up" description="New jobs and announcements from department coordinators will appear here." />
         ) : (
           <div className="space-y-4">
             {pending.map((item) => (

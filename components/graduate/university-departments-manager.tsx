@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Copy, KeyRound, Plus, UserPlus } from "lucide-react";
+import { Building2, Copy, KeyRound, Plus, UserCheck, UserPlus, UserX } from "lucide-react";
 import {
   createDepartmentAction,
   createDepartmentCoordinatorAction,
@@ -13,40 +13,59 @@ import {
 import type { UniversityDepartment } from "@/lib/university/university-departments-service";
 import type { DepartmentCoordinator } from "@/lib/university/university-coordinators-service";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { confirmAction, toast } from "@/components/ui/feedback";
+import { Field, Modal } from "@/components/ui/modal";
+import { NativeSelect } from "@/components/ui/native-select";
+import { RowMenu } from "@/components/ui/row-menu";
+import { Pagination, useClientPage } from "@/components/ui/pagination";
+import { EmptyState } from "@/components/dashboard/panel";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 type Issued = { email: string; temporaryPassword: string; reset: boolean };
 
 /** Shown once after creating an account or resetting a password. The password is not stored anywhere readable. */
-function IssuedPassword({ issued, onClose }: { issued: Issued; onClose: () => void }) {
+function IssuedPassword({ issued, onClose }: { issued: Issued | null; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div role="status" className="rounded-2xl border border-green-200 bg-green-50 p-5 text-sm text-green-900">
-      <p className="font-medium">
-        {issued.reset ? "New temporary password for" : "Account created for"} {issued.email}
-      </p>
-      <p className="mt-2">
-        Temporary password:{" "}
-        <code className="rounded bg-white px-2 py-1 font-mono text-base">{issued.temporaryPassword}</code>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="ml-2"
-          onClick={async () => {
-            await navigator.clipboard.writeText(issued.temporaryPassword);
-            setCopied(true);
-          }}
-        >
-          <Copy className="mr-1 h-3.5 w-3.5" />{copied ? "Copied" : "Copy"}
-        </Button>
-      </p>
-      <p className="mt-2 text-green-800">
-        Give it to the coordinator privately. It is shown only once. They sign in at /coordinator/login and must choose a new password straight away.
-      </p>
-      <Button type="button" variant="outline" size="sm" className="mt-3" onClick={onClose}>Done</Button>
-    </div>
+    <Modal
+      open={issued !== null}
+      onOpenChange={(o) => {
+        if (!o) {
+          setCopied(false);
+          onClose();
+        }
+      }}
+      title={issued?.reset ? "New temporary password" : "Coordinator account created"}
+      description={issued?.email}
+      footer={<Button size="pill" onClick={onClose}>Done</Button>}
+    >
+      {issued && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-3 rounded-2xl bg-primary-soft p-4">
+            <KeyRound className="size-5 shrink-0 text-primary" aria-hidden="true" />
+            <code className="flex-1 font-mono text-xl tracking-wider select-all">{issued.temporaryPassword}</code>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full bg-white"
+              onClick={async () => {
+                await navigator.clipboard.writeText(issued.temporaryPassword);
+                setCopied(true);
+              }}
+            >
+              <Copy className="size-3.5" aria-hidden="true" />
+              {copied ? "Copied" : "Copy"}
+            </Button>
+          </div>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-body">
+            <li>Give it to the coordinator privately. <strong className="text-foreground">It is shown only once.</strong></li>
+            <li>They sign in at <code className="text-xs">/coordinator/login</code> and must choose their own password straight away.</li>
+          </ul>
+        </div>
+      )}
+    </Modal>
   );
 }
 
@@ -59,174 +78,196 @@ export function DepartmentsManager({
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [error, setError] = useState<string | null>(null);
   const [issued, setIssued] = useState<Issued | null>(null);
   const [newDept, setNewDept] = useState("");
   const [email, setEmail] = useState("");
   const activeDepartments = departments.filter((d) => d.active);
+  const { rows: coordinatorPage, bind: pager } = useClientPage(coordinators, 10);
   const [departmentId, setDepartmentId] = useState(activeDepartments[0]?.id ?? "");
 
-  const run = (fn: () => Promise<{ ok: boolean; message?: string }>, after?: () => void) =>
+  const run = (fn: () => Promise<{ ok: boolean; message?: string }>, success?: string, after?: () => void) =>
     start(async () => {
-      setError(null);
       const result = await fn();
-      if (!result.ok) return setError(result.message ?? "Something went wrong.");
+      if (!result.ok) return toast.error(result.message ?? "Something went wrong.");
+      if (success) toast.success(success);
       after?.();
       router.refresh();
     });
 
   function addDepartment(e: FormEvent) {
     e.preventDefault();
-    run(() => createDepartmentAction(newDept), () => setNewDept(""));
+    run(() => createDepartmentAction(newDept), "Department added.", () => setNewDept(""));
   }
 
   function addCoordinator(e: FormEvent) {
     e.preventDefault();
     start(async () => {
-      setError(null);
       const result = await createDepartmentCoordinatorAction({ email, departmentId });
-      if (!result.ok) return setError(result.message);
+      if (!result.ok) return toast.error(result.message);
       setIssued({ email: result.email, temporaryPassword: result.temporaryPassword, reset: false });
       setEmail("");
       router.refresh();
     });
   }
 
-  function resetPassword(c: DepartmentCoordinator) {
-    if (!confirm(`Issue a new temporary password for ${c.email}? Their current password stops working and they are signed out.`)) return;
+  async function resetPassword(c: DepartmentCoordinator) {
+    const ok = await confirmAction({
+      title: `Reset ${c.email}'s password?`,
+      description: "Their current password stops working and they're signed out everywhere. You'll get a new temporary password to give them.",
+      confirmLabel: "Reset password",
+    });
+    if (!ok) return;
     start(async () => {
-      setError(null);
       const result = await resetDepartmentCoordinatorPasswordAction(c.id);
-      if (!result.ok) return setError(result.message);
+      if (!result.ok) return toast.error(result.message);
       setIssued({ email: result.email, temporaryPassword: result.temporaryPassword, reset: true });
       router.refresh();
     });
   }
 
-  const select = "h-10 rounded-md border bg-white px-3 text-sm";
+  async function toggleActive(c: DepartmentCoordinator) {
+    if (c.status === "ACTIVE") {
+      const ok = await confirmAction({
+        title: `Disable ${c.email}?`,
+        description: "They're signed out at once and can't sign in until you enable the account again.",
+        confirmLabel: "Disable account",
+        tone: "danger",
+      });
+      if (!ok) return;
+      run(() => setDepartmentCoordinatorActiveAction(c.id, false), "Account disabled.");
+    } else run(() => setDepartmentCoordinatorActiveAction(c.id, true), "Account enabled.");
+  }
+
+  async function move(c: DepartmentCoordinator, target: UniversityDepartment) {
+    const ok = await confirmAction({
+      title: `Move ${c.email} to ${target.name}?`,
+      description: "They'll be signed out and will only see that department from now on.",
+      confirmLabel: "Move coordinator",
+    });
+    if (ok) run(() => moveDepartmentCoordinatorAction(c.id, target.id), "Coordinator moved.");
+  }
 
   return (
     <div className="space-y-10">
-      {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
-      {issued && <IssuedPassword issued={issued} onClose={() => setIssued(null)} />}
+      <IssuedPassword issued={issued} onClose={() => setIssued(null)} />
 
-      {/* Departments */}
       <section aria-labelledby="departments-heading">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="departments-heading" className="text-lg font-medium">Departments</h2>
-          <form onSubmit={addDepartment} className="flex gap-2">
-            <Input value={newDept} onChange={(e) => setNewDept(e.target.value)} placeholder="e.g. College of Engineering" aria-label="New department name" className="w-64" />
-            <Button type="submit" variant="outline" disabled={pending || newDept.trim().length < 2}><Plus className="mr-1 h-4 w-4" />Add</Button>
+          <div>
+            <h2 id="departments-heading" className="text-xl font-medium tracking-tight">Departments</h2>
+            <p className="text-sm text-muted-foreground">Each needs at least one active coordinator to approve its graduates&apos; claims.</p>
+          </div>
+          <form onSubmit={addDepartment} className="flex w-full gap-2 sm:w-auto">
+            <Input value={newDept} onChange={(e) => setNewDept(e.target.value)} placeholder="New department name" aria-label="New department name" className="sm:w-72" />
+            <Button type="submit" variant="outline" size="pill" className="h-11" disabled={pending || newDept.trim().length < 2}>
+              <Plus className="size-4" aria-hidden="true" />Add
+            </Button>
           </form>
         </div>
         {departments.length === 0 ? (
-          <p className="rounded-2xl bg-muted p-6 text-body">No departments yet. Add one to start importing graduates.</p>
+          <EmptyState icon={Building2} title="No departments yet" description="Add one to start importing graduates and creating coordinator accounts." />
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {departments.map((d) => (
-              <div key={d.id} className="rounded-2xl border bg-white p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="font-medium">{d.name}</p>
-                  {!d.active && <span className="rounded-full bg-muted px-2 py-0.5 text-xs">Inactive</span>}
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {d.graduateCount} graduates · {d.programCount} programs ·{" "}
-                  <span className={cn(d.coordinatorCount === 0 && "font-medium text-amber-700")}>
-                    {d.coordinatorCount === 0 ? "no active coordinator" : `${d.coordinatorCount} coordinator${d.coordinatorCount > 1 ? "s" : ""}`}
+              <div key={d.id} className={cn("rounded-2xl border bg-white p-5", !d.active && "opacity-60")}>
+                <div className="flex items-start gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+                    <Building2 className="size-5" aria-hidden="true" />
                   </span>
-                </p>
+                  <p className="min-w-0 flex-1 leading-snug font-medium">{d.name}</p>
+                </div>
+                <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                  <div className="rounded-xl bg-muted/60 px-3 py-2">
+                    <dt className="text-xs text-muted-foreground">Graduates</dt>
+                    <dd className="font-medium tabular-nums">{d.graduateCount}</dd>
+                  </div>
+                  <div className="rounded-xl bg-muted/60 px-3 py-2">
+                    <dt className="text-xs text-muted-foreground">Programs</dt>
+                    <dd className="font-medium tabular-nums">{d.programCount}</dd>
+                  </div>
+                </dl>
+                <div className="mt-3">
+                  {!d.active ? (
+                    <Badge>Inactive</Badge>
+                  ) : d.coordinatorCount === 0 ? (
+                    <Badge tone="danger"><UserX className="size-3" aria-hidden="true" />No coordinator</Badge>
+                  ) : (
+                    <Badge tone="success">{d.coordinatorCount} {d.coordinatorCount === 1 ? "coordinator" : "coordinators"}</Badge>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         )}
       </section>
 
-      {/* Coordinators */}
       <section aria-labelledby="coordinators-heading">
-        <h2 id="coordinators-heading" className="mb-4 text-lg font-medium">Department coordinators</h2>
+        <div className="mb-4">
+          <h2 id="coordinators-heading" className="text-xl font-medium tracking-tight">Department coordinators</h2>
+          <p className="text-sm text-muted-foreground">Only you can create these accounts. Each gets a temporary password to change on first sign-in.</p>
+        </div>
 
-        <form onSubmit={addCoordinator} className="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border bg-white p-5">
-          <div className="min-w-60 flex-1 space-y-1">
-            <label htmlFor="coord-email" className="text-sm font-medium">Email</label>
-            <Input id="coord-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="coordinator@lnu.edu.ph" required />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="coord-dept" className="block text-sm font-medium">Department</label>
-            <select id="coord-dept" className={select} value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} required>
+        <form onSubmit={addCoordinator} className="mb-4 grid gap-3 rounded-2xl border bg-white p-5 sm:grid-cols-[minmax(0,1fr)_16rem_auto] sm:items-end">
+          <Field label="Email" htmlFor="coord-email">
+            <Input id="coord-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@lnu.edu.ph" required />
+          </Field>
+          <Field label="Department" htmlFor="coord-dept">
+            <NativeSelect id="coord-dept" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} required>
               {activeDepartments.length === 0 && <option value="">Add a department first</option>}
               {activeDepartments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-            </select>
-          </div>
-          <Button type="submit" disabled={pending || !email.trim() || !departmentId}><UserPlus className="mr-2 h-4 w-4" />Create account</Button>
+            </NativeSelect>
+          </Field>
+          <Button type="submit" size="pill" className="h-11" disabled={pending || !email.trim() || !departmentId}>
+            <UserPlus className="size-4" aria-hidden="true" />Create account
+          </Button>
         </form>
 
         {coordinators.length === 0 ? (
-          <p className="rounded-2xl bg-muted p-6 text-body">No department coordinators yet.</p>
+          <EmptyState compact icon={UserPlus} title="No department coordinators yet" />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border bg-white">
-            <table className="w-full text-sm">
-              <thead className="bg-muted text-left">
-                <tr>
-                  <th className="p-3 font-medium">Coordinator</th>
-                  <th className="p-3 font-medium">Department</th>
-                  <th className="p-3 font-medium">Status</th>
-                  <th className="p-3 font-medium text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {coordinators.map((c) => (
-                  <tr key={c.id} className="border-t align-middle">
-                    <td className="p-3">
-                      <div className="font-medium">{c.email}</div>
-                      {c.mustChangePassword && <div className="text-xs text-amber-700">Hasn&apos;t set their own password yet</div>}
-                    </td>
-                    <td className="p-3">
-                      <select
-                        className={select}
-                        value={c.departmentId ?? ""}
-                        aria-label={`Department of ${c.email}`}
-                        disabled={pending}
-                        onChange={(e) => {
-                          const target = departments.find((d) => d.id === e.target.value);
-                          if (target && confirm(`Move ${c.email} to ${target.name}? They will be signed out.`))
-                            run(() => moveDepartmentCoordinatorAction(c.id, target.id));
-                        }}
-                      >
-                        {!c.departmentId && <option value="">— none —</option>}
-                        {departments.map((d) => <option key={d.id} value={d.id} disabled={!d.active}>{d.name}</option>)}
-                      </select>
-                    </td>
-                    <td className="p-3">
-                      <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", c.status === "ACTIVE" ? "bg-green-100 text-green-800" : "bg-muted text-muted-foreground")}>
-                        {c.status === "ACTIVE" ? "Active" : c.status === "DISABLED" ? "Disabled" : "Inactive"}
-                      </span>
-                    </td>
-                    <td className="p-3">
-                      <div className="flex justify-end gap-2">
-                        <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={() => resetPassword(c)}>
-                          <KeyRound className="mr-1 h-3.5 w-3.5" />Reset password
-                        </Button>
-                        {c.status === "ACTIVE" ? (
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="sm"
-                            disabled={pending}
-                            onClick={() => confirm(`Disable ${c.email}? They are signed out and can't sign in until you enable the account again.`) && run(() => setDepartmentCoordinatorActiveAction(c.id, false))}
-                          >
-                            Disable
-                          </Button>
-                        ) : (
-                          <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run(() => setDepartmentCoordinatorActiveAction(c.id, true))}>
-                            Enable
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="overflow-hidden rounded-2xl border bg-white">
+            <ul className="divide-y">
+              {coordinatorPage.map((c) => (
+                <li key={c.id} className="grid gap-3 px-5 py-4 md:grid-cols-[minmax(0,1fr)_18rem_7rem_2.25rem] md:items-center">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary" aria-hidden="true">
+                      {c.email.slice(0, 2).toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{c.email}</p>
+                      {c.mustChangePassword ? (
+                        <p className="text-xs text-warning">Hasn&apos;t set their own password yet</p>
+                      ) : (
+                        <p className="text-xs text-muted-foreground">Since {new Date(c.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</p>
+                      )}
+                    </div>
+                  </div>
+                  <NativeSelect
+                    value={c.departmentId ?? ""}
+                    aria-label={`Department of ${c.email}`}
+                    disabled={pending}
+                    onChange={(e) => {
+                      const target = departments.find((d) => d.id === e.target.value);
+                      if (target) void move(c, target);
+                    }}
+                  >
+                    {!c.departmentId && <option value="">— none —</option>}
+                    {departments.map((d) => <option key={d.id} value={d.id} disabled={!d.active}>{d.name}</option>)}
+                  </NativeSelect>
+                  <div>
+                    <Badge tone={c.status === "ACTIVE" ? "success" : "neutral"}>{c.status === "ACTIVE" ? "Active" : c.status === "DISABLED" ? "Disabled" : "Inactive"}</Badge>
+                  </div>
+                  <RowMenu
+                    label={`Actions for ${c.email}`}
+                    actions={[
+                      { label: "Reset password", icon: KeyRound, onSelect: () => resetPassword(c) },
+                      { label: c.status === "ACTIVE" ? "Disable account" : "Enable account", icon: c.status === "ACTIVE" ? UserX : UserCheck, onSelect: () => toggleActive(c), danger: c.status === "ACTIVE" },
+                    ]}
+                  />
+                </li>
+              ))}
+            </ul>
+            <Pagination {...pager} noun="coordinators" className="border-t px-5 py-3" />
           </div>
         )}
       </section>

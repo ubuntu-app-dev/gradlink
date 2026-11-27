@@ -13,6 +13,8 @@ export type UniversityEvent = {
   registrationCount: number;
   maxAttendees: number | null;
   published: boolean;
+  /** null = a university-wide event. */
+  departmentName: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -65,7 +67,7 @@ export async function getUniversityEvents(): Promise<EventsManagementResult> {
     // Every event: university-wide ones and the ones departments created.
     const rows = await prisma.alumniEvent.findMany({
       orderBy: { startsAt: "asc" },
-      include: { _count: { select: { registrations: true } } },
+      include: { _count: { select: { registrations: true } }, department: { select: { name: true } } },
     });
 
     return rows.map((e) => ({
@@ -75,6 +77,7 @@ export async function getUniversityEvents(): Promise<EventsManagementResult> {
       venue: e.venue,
       startsAt: e.startsAt.toISOString(),
       registrationCount: e._count.registrations,
+      departmentName: e.department?.name ?? null,
       maxAttendees: null,
       published: e.startsAt > now,
       createdAt: e.createdAt.toISOString(),
@@ -90,6 +93,7 @@ export async function getUniversityEventDetail(eventId: string): Promise<EventDe
     const event = await prisma.alumniEvent.findUnique({
       where: { id: eventId },
       include: {
+        department: { select: { name: true } },
         registrations: {
           include: {
             graduate: {
@@ -123,6 +127,7 @@ export async function getUniversityEventDetail(eventId: string): Promise<EventDe
         registrationCount: event.registrations.length,
         maxAttendees: null,
         published: event.startsAt > new Date(),
+        departmentName: event.department?.name ?? null,
         createdAt: event.createdAt.toISOString(),
         updatedAt: event.updatedAt.toISOString(),
         registrations: event.registrations.map((r) => ({
