@@ -1,11 +1,11 @@
 "use client";
 
-import { formatDistanceToNowStrict } from "date-fns";
 import { BadgeCheck, Briefcase, Search } from "lucide-react";
 import type { EmploymentPage } from "@/lib/coordinator/employment-list";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Pagination } from "@/components/ui/pagination";
+import { TimeAgo } from "@/components/ui/time-ago";
 import { SegmentedFilter } from "@/components/ui/row-menu";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "./panel";
@@ -20,7 +20,6 @@ const STATUS: Record<string, { label: string; tone: BadgeTone }> = {
 };
 const statusOf = (s: string) => STATUS[s] ?? { label: s.replace(/_/g, " ").toLowerCase(), tone: "neutral" as const };
 const cap = (s: string | null | undefined) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : null);
-const ago = (iso: string) => formatDistanceToNowStrict(new Date(iso), { addSuffix: true });
 const COLS = "md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_10rem_9rem]";
 
 /** One server-rendered page of employment records, shared by both coordinator portals. */
@@ -85,7 +84,7 @@ export function EmploymentRecords({ data, emptyText }: { data: EmploymentPage; e
                     )}
                   </div>
                   <p className="text-sm text-muted-foreground md:text-right">
-                    {r.isCurrent ? ago(r.startDate) : `Ended ${r.endedAt ? ago(r.endedAt) : ""}`}
+                    {r.isCurrent ? <TimeAgo iso={r.startDate} /> : r.endedAt ? <TimeAgo iso={r.endedAt} prefix="Ended " /> : "Ended"}
                   </p>
                 </li>
               );

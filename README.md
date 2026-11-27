@@ -88,10 +88,25 @@ The seed also creates 40 graduates per department ([prisma/seed-roster.ts](prism
 - `/coordinator/login` — Coordinator login
 - `/register` — Graduate registration
 
+## Database (Supabase)
+
+The app uses a Supabase Postgres database. Set both URLs in `.env` (Supabase → **Connect** → **ORMs** → **Prisma**):
+
+| Variable | Supabase connection | Used by |
+|----------|---------------------|---------|
+| `DATABASE_URL` | Transaction pooler, port **6543**, ending in `?pgbouncer=true` | The running app ([lib/prisma.ts](lib/prisma.ts)) |
+| `DIRECT_URL` | Session pooler, port **5432** | Prisma CLI: migrations and seed ([prisma7.config.ts](prisma7.config.ts)) |
+
+**Security:** Supabase exposes every table in `public` through its REST API. GradLink doesn't use that API, so every
+GradLink table has Row Level Security on with no policies, and the `anon`/`authenticated` roles have no access
+(migration `20261128050000_lock_down_supabase_api`). **Any new table needs the same**: see
+[prisma/enable-rls.sql](prisma/enable-rls.sql).
+
 ## Commands
 ```bash
-npx prisma migrate dev --config prisma7.config.ts  # Apply database migrations
-npx prisma db seed --config prisma7.config.ts      # Seed database with test accounts
+npx prisma migrate deploy --config prisma7.config.ts  # Apply database migrations (Supabase)
+npx prisma migrate dev --config prisma7.config.ts     # Create a new migration while developing
+npx prisma db seed --config prisma7.config.ts         # Seed database with test accounts
 npx next dev           # Start development server
 npx next build --webpack  # Production build (webpack required for Tailwind CSS 4)
 ```

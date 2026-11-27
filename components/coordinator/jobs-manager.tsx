@@ -2,7 +2,6 @@
 
 import { useMemo, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { formatDistanceToNowStrict } from "date-fns";
 import { Archive, Bookmark, Briefcase, Building2, ExternalLink, Eye, MapPin, Pencil, Plus, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import * as dept from "@/lib/department/department-actions";
 import * as uni from "@/lib/university/university-actions";
@@ -16,6 +15,7 @@ import { confirmAction, toast } from "@/components/ui/feedback";
 import { Input } from "@/components/ui/input";
 import { Field, Modal } from "@/components/ui/modal";
 import { RowMenu, SegmentedFilter } from "@/components/ui/row-menu";
+import { TimeAgo } from "@/components/ui/time-ago";
 import { Pagination, useClientPage } from "@/components/ui/pagination";
 
 type Role = "department" | "university";
@@ -227,7 +227,7 @@ export function JobsManager({ role, initialData }: { role: Role; initialData: Re
                         <span className="inline-flex items-center gap-1"><Building2 className="size-3.5" aria-hidden="true" />{j.company}</span>
                         <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" aria-hidden="true" />{j.location}</span>
                         <span>{j.industry}</span>
-                        <span>{formatDistanceToNowStrict(new Date(j.createdAt), { addSuffix: true })}</span>
+                        <span><TimeAgo iso={j.createdAt} /></span>
                       </p>
                     </button>
                     <span className="hidden items-center gap-1.5 pt-2.5 text-sm text-muted-foreground sm:inline-flex" title="Graduates who saved this job">
@@ -319,7 +319,7 @@ export function JobsManager({ role, initialData }: { role: Role; initialData: Re
                             {r.contactNumber && <div className="text-xs text-muted-foreground">{r.contactNumber}</div>}
                           </td>
                           <td className="px-3 py-2.5 text-right text-muted-foreground">
-                            {formatDistanceToNowStrict(new Date(r.savedAt), { addSuffix: true })}
+                            <TimeAgo iso={r.savedAt} />
                           </td>
                         </tr>
                       ))}

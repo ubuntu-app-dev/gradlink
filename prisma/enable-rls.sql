@@ -1,18 +1,16 @@
--- Run this once after your first migration, and again after any migration that adds tables.
+-- Supabase exposes every table in the "public" schema through its REST/GraphQL API (roles `anon`, `authenticated`).
+-- GradLink never uses that API: the app reaches Postgres through Prisma, as the table owner (`postgres`), which
+-- bypasses RLS. So every GradLink table must have RLS ON with NO policies, and no privileges for the API roles.
 --
--- Why: Supabase exposes every table in the "public" schema through its own REST API, protected only by Row Level Security.
--- GradLink never uses that API (the app talks to the database through Prisma on the server), so every table should
--- have RLS ON with NO policies: that blocks the REST API completely, while Prisma's connection (the postgres role,
--- which bypasses RLS) keeps working.
+-- This is already done for every existing table by the migration
+--   prisma/migrations/20261128050000_lock_down_supabase_api
 --
--- How:   npx prisma migrate dev --create-only --name enable_rls
---        paste this file's SQL into the new prisma/migrations/<timestamp>_enable_rls/migration.sql
---        npx prisma migrate dev
+-- When a future migration CREATES a table, add these lines (with the real table name) to the end of that migration:
 
-DO $$
-DECLARE t record;
-BEGIN
-  FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
-    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tablename);
-  END LOOP;
-END $$;
+ALTER TABLE public."NewTable" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public."NewTable" FROM anon, authenticated;
+
+-- Check that nothing is exposed (should return no rows):
+--   SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+--   WHERE n.nspname = 'public' AND c.relkind = 'r'
+--     AND (NOT c.relrowsecurity OR has_table_privilege('anon', c.oid, 'SELECT'));
