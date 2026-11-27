@@ -31,8 +31,17 @@ export type JobPostingMinAggregateOutputType = {
   location: string | null
   industry: string | null
   applyUrl: string | null
+  universityId: string | null
+  departmentId: string | null
+  approvalStatus: $Enums.ApprovalStatus | null
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   postedAt: Date | null
   active: boolean | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type JobPostingMaxAggregateOutputType = {
@@ -42,8 +51,17 @@ export type JobPostingMaxAggregateOutputType = {
   location: string | null
   industry: string | null
   applyUrl: string | null
+  universityId: string | null
+  departmentId: string | null
+  approvalStatus: $Enums.ApprovalStatus | null
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   postedAt: Date | null
   active: boolean | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type JobPostingCountAggregateOutputType = {
@@ -53,8 +71,17 @@ export type JobPostingCountAggregateOutputType = {
   location: number
   industry: number
   applyUrl: number
+  universityId: number
+  departmentId: number
+  approvalStatus: number
+  createdById: number
+  reviewedById: number
+  reviewedAt: number
+  reviewNote: number
   postedAt: number
   active: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -66,8 +93,17 @@ export type JobPostingMinAggregateInputType = {
   location?: true
   industry?: true
   applyUrl?: true
+  universityId?: true
+  departmentId?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   postedAt?: true
   active?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type JobPostingMaxAggregateInputType = {
@@ -77,8 +113,17 @@ export type JobPostingMaxAggregateInputType = {
   location?: true
   industry?: true
   applyUrl?: true
+  universityId?: true
+  departmentId?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   postedAt?: true
   active?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type JobPostingCountAggregateInputType = {
@@ -88,8 +133,17 @@ export type JobPostingCountAggregateInputType = {
   location?: true
   industry?: true
   applyUrl?: true
+  universityId?: true
+  departmentId?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
   postedAt?: true
   active?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -172,8 +226,17 @@ export type JobPostingGroupByOutputType = {
   location: string
   industry: string
   applyUrl: string
+  universityId: string | null
+  departmentId: string | null
+  approvalStatus: $Enums.ApprovalStatus
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
   postedAt: Date
   active: boolean
+  createdAt: Date
+  updatedAt: Date
   _count: JobPostingCountAggregateOutputType | null
   _min: JobPostingMinAggregateOutputType | null
   _max: JobPostingMaxAggregateOutputType | null
@@ -204,8 +267,21 @@ export type JobPostingWhereInput = {
   location?: Prisma.StringFilter<"JobPosting"> | string
   industry?: Prisma.StringFilter<"JobPosting"> | string
   applyUrl?: Prisma.StringFilter<"JobPosting"> | string
+  universityId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"JobPosting"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"JobPosting"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"JobPosting"> | string | null
   postedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
   active?: Prisma.BoolFilter<"JobPosting"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   saved?: Prisma.SavedJobListRelationFilter
 }
 
@@ -216,8 +292,21 @@ export type JobPostingOrderByWithRelationInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   applyUrl?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   postedAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  university?: Prisma.UniversityOrderByWithRelationInput
+  department?: Prisma.DepartmentOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  reviewedBy?: Prisma.UserOrderByWithRelationInput
   saved?: Prisma.SavedJobOrderByRelationAggregateInput
 }
 
@@ -231,8 +320,21 @@ export type JobPostingWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.StringFilter<"JobPosting"> | string
   industry?: Prisma.StringFilter<"JobPosting"> | string
   applyUrl?: Prisma.StringFilter<"JobPosting"> | string
+  universityId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"JobPosting"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"JobPosting"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"JobPosting"> | string | null
   postedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
   active?: Prisma.BoolFilter<"JobPosting"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   saved?: Prisma.SavedJobListRelationFilter
 }, "id">
 
@@ -243,8 +345,17 @@ export type JobPostingOrderByWithAggregationInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   applyUrl?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   postedAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.JobPostingCountOrderByAggregateInput
   _max?: Prisma.JobPostingMaxOrderByAggregateInput
   _min?: Prisma.JobPostingMinOrderByAggregateInput
@@ -260,8 +371,17 @@ export type JobPostingScalarWhereWithAggregatesInput = {
   location?: Prisma.StringWithAggregatesFilter<"JobPosting"> | string
   industry?: Prisma.StringWithAggregatesFilter<"JobPosting"> | string
   applyUrl?: Prisma.StringWithAggregatesFilter<"JobPosting"> | string
+  universityId?: Prisma.StringNullableWithAggregatesFilter<"JobPosting"> | string | null
+  departmentId?: Prisma.StringNullableWithAggregatesFilter<"JobPosting"> | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusWithAggregatesFilter<"JobPosting"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"JobPosting"> | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"JobPosting"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"JobPosting"> | Date | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"JobPosting"> | string | null
   postedAt?: Prisma.DateTimeWithAggregatesFilter<"JobPosting"> | Date | string
   active?: Prisma.BoolWithAggregatesFilter<"JobPosting"> | boolean
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"JobPosting"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"JobPosting"> | Date | string
 }
 
 export type JobPostingCreateInput = {
@@ -271,8 +391,17 @@ export type JobPostingCreateInput = {
   location: string
   industry: string
   applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   postedAt?: Date | string
   active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutJobPostingsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutJobPostingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutJobsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutJobsReviewedInput
   saved?: Prisma.SavedJobCreateNestedManyWithoutJobInput
 }
 
@@ -283,8 +412,17 @@ export type JobPostingUncheckedCreateInput = {
   location: string
   industry: string
   applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   postedAt?: Date | string
   active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
   saved?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
 }
 
@@ -295,8 +433,17 @@ export type JobPostingUpdateInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutJobPostingsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutJobPostingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutJobsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutJobsReviewedNestedInput
   saved?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
 }
 
@@ -307,8 +454,17 @@ export type JobPostingUncheckedUpdateInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   saved?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
@@ -319,8 +475,17 @@ export type JobPostingCreateManyInput = {
   location: string
   industry: string
   applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   postedAt?: Date | string
   active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type JobPostingUpdateManyMutationInput = {
@@ -330,8 +495,13 @@ export type JobPostingUpdateManyMutationInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type JobPostingUncheckedUpdateManyInput = {
@@ -341,8 +511,27 @@ export type JobPostingUncheckedUpdateManyInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JobPostingListRelationFilter = {
+  every?: Prisma.JobPostingWhereInput
+  some?: Prisma.JobPostingWhereInput
+  none?: Prisma.JobPostingWhereInput
+}
+
+export type JobPostingOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type JobPostingCountOrderByAggregateInput = {
@@ -352,8 +541,17 @@ export type JobPostingCountOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   applyUrl?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   postedAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type JobPostingMaxOrderByAggregateInput = {
@@ -363,8 +561,17 @@ export type JobPostingMaxOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   applyUrl?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   postedAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type JobPostingMinOrderByAggregateInput = {
@@ -374,13 +581,148 @@ export type JobPostingMinOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   applyUrl?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
   postedAt?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type JobPostingScalarRelationFilter = {
   is?: Prisma.JobPostingWhereInput
   isNot?: Prisma.JobPostingWhereInput
+}
+
+export type JobPostingCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput> | Prisma.JobPostingCreateWithoutDepartmentInput[] | Prisma.JobPostingUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutDepartmentInput | Prisma.JobPostingCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.JobPostingCreateManyDepartmentInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUncheckedCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput> | Prisma.JobPostingCreateWithoutDepartmentInput[] | Prisma.JobPostingUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutDepartmentInput | Prisma.JobPostingCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.JobPostingCreateManyDepartmentInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput> | Prisma.JobPostingCreateWithoutDepartmentInput[] | Prisma.JobPostingUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutDepartmentInput | Prisma.JobPostingCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.JobPostingCreateManyDepartmentInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutDepartmentInput | Prisma.JobPostingUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput> | Prisma.JobPostingCreateWithoutDepartmentInput[] | Prisma.JobPostingUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutDepartmentInput | Prisma.JobPostingCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.JobPostingCreateManyDepartmentInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutDepartmentInput | Prisma.JobPostingUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput> | Prisma.JobPostingCreateWithoutCreatedByInput[] | Prisma.JobPostingUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutCreatedByInput | Prisma.JobPostingCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.JobPostingCreateManyCreatedByInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput> | Prisma.JobPostingCreateWithoutReviewedByInput[] | Prisma.JobPostingUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutReviewedByInput | Prisma.JobPostingCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.JobPostingCreateManyReviewedByInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput> | Prisma.JobPostingCreateWithoutCreatedByInput[] | Prisma.JobPostingUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutCreatedByInput | Prisma.JobPostingCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.JobPostingCreateManyCreatedByInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput> | Prisma.JobPostingCreateWithoutReviewedByInput[] | Prisma.JobPostingUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutReviewedByInput | Prisma.JobPostingCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.JobPostingCreateManyReviewedByInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput> | Prisma.JobPostingCreateWithoutCreatedByInput[] | Prisma.JobPostingUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutCreatedByInput | Prisma.JobPostingCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.JobPostingCreateManyCreatedByInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutCreatedByInput | Prisma.JobPostingUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput> | Prisma.JobPostingCreateWithoutReviewedByInput[] | Prisma.JobPostingUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutReviewedByInput | Prisma.JobPostingCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.JobPostingCreateManyReviewedByInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutReviewedByInput | Prisma.JobPostingUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput> | Prisma.JobPostingCreateWithoutCreatedByInput[] | Prisma.JobPostingUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutCreatedByInput | Prisma.JobPostingCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.JobPostingCreateManyCreatedByInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutCreatedByInput | Prisma.JobPostingUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput> | Prisma.JobPostingCreateWithoutReviewedByInput[] | Prisma.JobPostingUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutReviewedByInput | Prisma.JobPostingCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.JobPostingCreateManyReviewedByInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutReviewedByInput | Prisma.JobPostingUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
 }
 
 export type JobPostingCreateNestedOneWithoutSavedInput = {
@@ -397,6 +739,269 @@ export type JobPostingUpdateOneRequiredWithoutSavedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobPostingUpdateToOneWithWhereWithoutSavedInput, Prisma.JobPostingUpdateWithoutSavedInput>, Prisma.JobPostingUncheckedUpdateWithoutSavedInput>
 }
 
+export type JobPostingCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput> | Prisma.JobPostingCreateWithoutUniversityInput[] | Prisma.JobPostingUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutUniversityInput | Prisma.JobPostingCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.JobPostingCreateManyUniversityInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUncheckedCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput> | Prisma.JobPostingCreateWithoutUniversityInput[] | Prisma.JobPostingUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutUniversityInput | Prisma.JobPostingCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.JobPostingCreateManyUniversityInputEnvelope
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+}
+
+export type JobPostingUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput> | Prisma.JobPostingCreateWithoutUniversityInput[] | Prisma.JobPostingUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutUniversityInput | Prisma.JobPostingCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutUniversityInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.JobPostingCreateManyUniversityInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutUniversityInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutUniversityInput | Prisma.JobPostingUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingUncheckedUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput> | Prisma.JobPostingCreateWithoutUniversityInput[] | Prisma.JobPostingUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.JobPostingCreateOrConnectWithoutUniversityInput | Prisma.JobPostingCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.JobPostingUpsertWithWhereUniqueWithoutUniversityInput | Prisma.JobPostingUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.JobPostingCreateManyUniversityInputEnvelope
+  set?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  disconnect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  delete?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  connect?: Prisma.JobPostingWhereUniqueInput | Prisma.JobPostingWhereUniqueInput[]
+  update?: Prisma.JobPostingUpdateWithWhereUniqueWithoutUniversityInput | Prisma.JobPostingUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.JobPostingUpdateManyWithWhereWithoutUniversityInput | Prisma.JobPostingUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+}
+
+export type JobPostingCreateWithoutDepartmentInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutJobPostingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutJobsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutJobsReviewedInput
+  saved?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingUncheckedCreateWithoutDepartmentInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  saved?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingCreateOrConnectWithoutDepartmentInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput>
+}
+
+export type JobPostingCreateManyDepartmentInputEnvelope = {
+  data: Prisma.JobPostingCreateManyDepartmentInput | Prisma.JobPostingCreateManyDepartmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type JobPostingUpsertWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  update: Prisma.XOR<Prisma.JobPostingUpdateWithoutDepartmentInput, Prisma.JobPostingUncheckedUpdateWithoutDepartmentInput>
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutDepartmentInput, Prisma.JobPostingUncheckedCreateWithoutDepartmentInput>
+}
+
+export type JobPostingUpdateWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateWithoutDepartmentInput, Prisma.JobPostingUncheckedUpdateWithoutDepartmentInput>
+}
+
+export type JobPostingUpdateManyWithWhereWithoutDepartmentInput = {
+  where: Prisma.JobPostingScalarWhereInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateManyMutationInput, Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentInput>
+}
+
+export type JobPostingScalarWhereInput = {
+  AND?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+  OR?: Prisma.JobPostingScalarWhereInput[]
+  NOT?: Prisma.JobPostingScalarWhereInput | Prisma.JobPostingScalarWhereInput[]
+  id?: Prisma.StringFilter<"JobPosting"> | string
+  title?: Prisma.StringFilter<"JobPosting"> | string
+  company?: Prisma.StringFilter<"JobPosting"> | string
+  location?: Prisma.StringFilter<"JobPosting"> | string
+  industry?: Prisma.StringFilter<"JobPosting"> | string
+  applyUrl?: Prisma.StringFilter<"JobPosting"> | string
+  universityId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"JobPosting"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"JobPosting"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"JobPosting"> | string | null
+  postedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  active?: Prisma.BoolFilter<"JobPosting"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"JobPosting"> | Date | string
+}
+
+export type JobPostingCreateWithoutCreatedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutJobPostingsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutJobPostingsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutJobsReviewedInput
+  saved?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  saved?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput>
+}
+
+export type JobPostingCreateManyCreatedByInputEnvelope = {
+  data: Prisma.JobPostingCreateManyCreatedByInput | Prisma.JobPostingCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type JobPostingCreateWithoutReviewedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutJobPostingsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutJobPostingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutJobsCreatedInput
+  saved?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingUncheckedCreateWithoutReviewedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  saved?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput>
+}
+
+export type JobPostingCreateManyReviewedByInputEnvelope = {
+  data: Prisma.JobPostingCreateManyReviewedByInput | Prisma.JobPostingCreateManyReviewedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type JobPostingUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  update: Prisma.XOR<Prisma.JobPostingUpdateWithoutCreatedByInput, Prisma.JobPostingUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutCreatedByInput, Prisma.JobPostingUncheckedCreateWithoutCreatedByInput>
+}
+
+export type JobPostingUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateWithoutCreatedByInput, Prisma.JobPostingUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type JobPostingUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.JobPostingScalarWhereInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateManyMutationInput, Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type JobPostingUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  update: Prisma.XOR<Prisma.JobPostingUpdateWithoutReviewedByInput, Prisma.JobPostingUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutReviewedByInput, Prisma.JobPostingUncheckedCreateWithoutReviewedByInput>
+}
+
+export type JobPostingUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateWithoutReviewedByInput, Prisma.JobPostingUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type JobPostingUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.JobPostingScalarWhereInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateManyMutationInput, Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByInput>
+}
+
 export type JobPostingCreateWithoutSavedInput = {
   id?: string
   title: string
@@ -404,8 +1009,17 @@ export type JobPostingCreateWithoutSavedInput = {
   location: string
   industry: string
   applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   postedAt?: Date | string
   active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutJobPostingsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutJobPostingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutJobsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutJobsReviewedInput
 }
 
 export type JobPostingUncheckedCreateWithoutSavedInput = {
@@ -415,8 +1029,17 @@ export type JobPostingUncheckedCreateWithoutSavedInput = {
   location: string
   industry: string
   applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   postedAt?: Date | string
   active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type JobPostingCreateOrConnectWithoutSavedInput = {
@@ -442,8 +1065,17 @@ export type JobPostingUpdateWithoutSavedInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutJobPostingsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutJobPostingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutJobsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutJobsReviewedNestedInput
 }
 
 export type JobPostingUncheckedUpdateWithoutSavedInput = {
@@ -453,8 +1085,395 @@ export type JobPostingUncheckedUpdateWithoutSavedInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   industry?: Prisma.StringFieldUpdateOperationsInput | string
   applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JobPostingCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutJobPostingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutJobsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutJobsReviewedInput
+  saved?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingUncheckedCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  saved?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobPostingCreateOrConnectWithoutUniversityInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput>
+}
+
+export type JobPostingCreateManyUniversityInputEnvelope = {
+  data: Prisma.JobPostingCreateManyUniversityInput | Prisma.JobPostingCreateManyUniversityInput[]
+  skipDuplicates?: boolean
+}
+
+export type JobPostingUpsertWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  update: Prisma.XOR<Prisma.JobPostingUpdateWithoutUniversityInput, Prisma.JobPostingUncheckedUpdateWithoutUniversityInput>
+  create: Prisma.XOR<Prisma.JobPostingCreateWithoutUniversityInput, Prisma.JobPostingUncheckedCreateWithoutUniversityInput>
+}
+
+export type JobPostingUpdateWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.JobPostingWhereUniqueInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateWithoutUniversityInput, Prisma.JobPostingUncheckedUpdateWithoutUniversityInput>
+}
+
+export type JobPostingUpdateManyWithWhereWithoutUniversityInput = {
+  where: Prisma.JobPostingScalarWhereInput
+  data: Prisma.XOR<Prisma.JobPostingUpdateManyMutationInput, Prisma.JobPostingUncheckedUpdateManyWithoutUniversityInput>
+}
+
+export type JobPostingCreateManyDepartmentInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JobPostingUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutJobPostingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutJobsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutJobsReviewedNestedInput
+  saved?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  saved?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateManyWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JobPostingCreateManyCreatedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JobPostingCreateManyReviewedByInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  universityId?: string | null
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JobPostingUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutJobPostingsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutJobPostingsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutJobsReviewedNestedInput
+  saved?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  saved?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JobPostingUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutJobPostingsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutJobPostingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutJobsCreatedNestedInput
+  saved?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  saved?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JobPostingCreateManyUniversityInput = {
+  id?: string
+  title: string
+  company: string
+  location: string
+  industry: string
+  applyUrl: string
+  departmentId?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  postedAt?: Date | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JobPostingUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutJobPostingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutJobsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutJobsReviewedNestedInput
+  saved?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  saved?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobPostingUncheckedUpdateManyWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  applyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -495,8 +1514,21 @@ export type JobPostingSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   location?: boolean
   industry?: boolean
   applyUrl?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   postedAt?: boolean
   active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
   saved?: boolean | Prisma.JobPosting$savedArgs<ExtArgs>
   _count?: boolean | Prisma.JobPostingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobPosting"]>
@@ -508,8 +1540,21 @@ export type JobPostingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   location?: boolean
   industry?: boolean
   applyUrl?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   postedAt?: boolean
   active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["jobPosting"]>
 
 export type JobPostingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -519,8 +1564,21 @@ export type JobPostingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   location?: boolean
   industry?: boolean
   applyUrl?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   postedAt?: boolean
   active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["jobPosting"]>
 
 export type JobPostingSelectScalar = {
@@ -530,21 +1588,48 @@ export type JobPostingSelectScalar = {
   location?: boolean
   industry?: boolean
   applyUrl?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
   postedAt?: boolean
   active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type JobPostingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "company" | "location" | "industry" | "applyUrl" | "postedAt" | "active", ExtArgs["result"]["jobPosting"]>
+export type JobPostingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "company" | "location" | "industry" | "applyUrl" | "universityId" | "departmentId" | "approvalStatus" | "createdById" | "reviewedById" | "reviewedAt" | "reviewNote" | "postedAt" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["jobPosting"]>
 export type JobPostingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
   saved?: boolean | Prisma.JobPosting$savedArgs<ExtArgs>
   _count?: boolean | Prisma.JobPostingCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type JobPostingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type JobPostingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type JobPostingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
+}
+export type JobPostingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.JobPosting$universityArgs<ExtArgs>
+  department?: boolean | Prisma.JobPosting$departmentArgs<ExtArgs>
+  createdBy?: boolean | Prisma.JobPosting$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.JobPosting$reviewedByArgs<ExtArgs>
+}
 
 export type $JobPostingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JobPosting"
   objects: {
+    university: Prisma.$UniversityPayload<ExtArgs> | null
+    department: Prisma.$DepartmentPayload<ExtArgs> | null
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
+    reviewedBy: Prisma.$UserPayload<ExtArgs> | null
     saved: Prisma.$SavedJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -554,8 +1639,17 @@ export type $JobPostingPayload<ExtArgs extends runtime.Types.Extensions.Internal
     location: string
     industry: string
     applyUrl: string
+    universityId: string | null
+    departmentId: string | null
+    approvalStatus: $Enums.ApprovalStatus
+    createdById: string | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    reviewNote: string | null
     postedAt: Date
     active: boolean
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["jobPosting"]>
   composites: {}
 }
@@ -950,6 +2044,10 @@ readonly fields: JobPostingFieldRefs;
  */
 export interface Prisma__JobPostingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  university<T extends Prisma.JobPosting$universityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPosting$universityArgs<ExtArgs>>): Prisma.Prisma__UniversityClient<runtime.Types.Result.GetResult<Prisma.$UniversityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  department<T extends Prisma.JobPosting$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPosting$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.JobPosting$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPosting$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewedBy<T extends Prisma.JobPosting$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPosting$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   saved<T extends Prisma.JobPosting$savedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobPosting$savedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -986,8 +2084,17 @@ export interface JobPostingFieldRefs {
   readonly location: Prisma.FieldRef<"JobPosting", 'String'>
   readonly industry: Prisma.FieldRef<"JobPosting", 'String'>
   readonly applyUrl: Prisma.FieldRef<"JobPosting", 'String'>
+  readonly universityId: Prisma.FieldRef<"JobPosting", 'String'>
+  readonly departmentId: Prisma.FieldRef<"JobPosting", 'String'>
+  readonly approvalStatus: Prisma.FieldRef<"JobPosting", 'ApprovalStatus'>
+  readonly createdById: Prisma.FieldRef<"JobPosting", 'String'>
+  readonly reviewedById: Prisma.FieldRef<"JobPosting", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"JobPosting", 'DateTime'>
+  readonly reviewNote: Prisma.FieldRef<"JobPosting", 'String'>
   readonly postedAt: Prisma.FieldRef<"JobPosting", 'DateTime'>
   readonly active: Prisma.FieldRef<"JobPosting", 'Boolean'>
+  readonly createdAt: Prisma.FieldRef<"JobPosting", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"JobPosting", 'DateTime'>
 }
     
 
@@ -1242,6 +2349,10 @@ export type JobPostingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.JobPostingCreateManyInput | Prisma.JobPostingCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1312,6 +2423,10 @@ export type JobPostingUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many JobPostings to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1378,6 +2493,82 @@ export type JobPostingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many JobPostings to delete.
    */
   limit?: number
+}
+
+/**
+ * JobPosting.university
+ */
+export type JobPosting$universityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the University
+   */
+  select?: Prisma.UniversitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the University
+   */
+  omit?: Prisma.UniversityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UniversityInclude<ExtArgs> | null
+  where?: Prisma.UniversityWhereInput
+}
+
+/**
+ * JobPosting.department
+ */
+export type JobPosting$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Department
+   */
+  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Department
+   */
+  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentInclude<ExtArgs> | null
+  where?: Prisma.DepartmentWhereInput
+}
+
+/**
+ * JobPosting.createdBy
+ */
+export type JobPosting$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * JobPosting.reviewedBy
+ */
+export type JobPosting$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

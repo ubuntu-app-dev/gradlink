@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import type { GraduateNavItem } from "@/types/graduate";
+import type { GraduateNavItem, DepartmentNavItem, NavIconKey } from "@/types/graduate";
 
 import {
   Bell,
@@ -16,9 +16,13 @@ import {
   Settings,
   UserRound,
   Building2,
+  Users,
+  FileText,
+  BarChart2,
+  ShieldCheck,
 } from "lucide-react";
 
-const iconMap = {
+const iconMap: Record<NavIconKey, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
   user: UserRound,
   briefcase: Briefcase,
@@ -29,13 +33,17 @@ const iconMap = {
   calendar: CalendarDays,
   bell: Bell,
   settings: Settings,
+  users: Users,
+  "file-text": FileText,
+  "bar-chart": BarChart2,
+  check: ShieldCheck,
 };
 
 export function SidebarNav({
   items,
   onNavigate,
 }: {
-  items: GraduateNavItem[];
+  items: (GraduateNavItem | DepartmentNavItem)[];
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();

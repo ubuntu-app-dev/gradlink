@@ -1,15 +1,3 @@
-import {
-  Bell,
-  Briefcase,
-  CalendarDays,
-  ClipboardList,
-  History,
-  LayoutDashboard,
-  Megaphone,
-  Settings,
-  UserRound,
-  Building2,
-} from "lucide-react";
 import type { GraduateNavItem } from "@/types/graduate";
 
 export const graduateNav: GraduateNavItem[] = [

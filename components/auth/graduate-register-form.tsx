@@ -21,6 +21,7 @@ import {
   DIPLOMA_ACCEPT,
   DIPLOMA_RETENTION_DAYS,
   diplomaFileError,
+  DIPLOMA_UPLOADS_ENABLED,
 } from "@/lib/uploads/diploma-rules";
 import { cn } from "@/lib/utils";
 import { FileField } from "./file-field";
@@ -183,7 +184,7 @@ export function GraduateRegisterForm() {
         current = { ...claim, token: res.claimToken, verified: true };
       }
 
-      if (claim.route === "review") {
+      if (claim.route === "review" && DIPLOMA_UPLOADS_ENABLED) {
         if (!file)
           return setFileError(
             "Upload your diploma or transcript so your coordinator can confirm it's you.",
@@ -323,17 +324,18 @@ export function GraduateRegisterForm() {
                 Waiting for your coordinator
               </h2>
               <p className="mt-2 text-body">
-                Your department coordinator will compare your diploma with your
-                record. You can&apos;t sign in until they confirm it&apos;s you.
-                We&apos;ll email{" "}
-                <b className="font-semibold text-foreground">{done.email}</b>{" "}
-                once it&apos;s decided.
+                Your department coordinator will check your registration against
+                your record. You can&apos;t sign in until they confirm it&apos;s
+                you. Once they do, sign in with{" "}
+                <b className="font-semibold text-foreground">{done.email}</b>.
               </p>
             </div>
-            <p className="text-sm text-body">
-              Your diploma is visible only to your department coordinator, and
-              is deleted within {DIPLOMA_RETENTION_DAYS} days after they decide.
-            </p>
+            {DIPLOMA_UPLOADS_ENABLED && (
+              <p className="text-sm text-body">
+                Your diploma is visible only to your department coordinator, and
+                is deleted within {DIPLOMA_RETENTION_DAYS} days after they decide.
+              </p>
+            )}
           </>
         ) : (
           <>
@@ -480,10 +482,11 @@ export function GraduateRegisterForm() {
         {step === 1 && claim && reviewRoute && (
           <>
             <p className="text-body">
-              We found your record, but the university has no working contact
-              for it. Your department coordinator will confirm it&apos;s you by
-              comparing your diploma or transcript with the record.
+              We found your record. Your department coordinator confirms every
+              registration before the account can be used, by checking it
+              against the registrar&apos;s record.
             </p>
+            {DIPLOMA_UPLOADS_ENABLED && (<>
             <FileField
               label="Diploma or transcript"
               accept={DIPLOMA_ACCEPT}
@@ -520,6 +523,7 @@ export function GraduateRegisterForm() {
                 </p>
               )}
             </div>
+            </>)}
             <TextAreaField
               label="Anything else? (optional)"
               hint="For example a phone number where your coordinator can reach you."

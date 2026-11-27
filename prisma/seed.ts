@@ -53,9 +53,18 @@ const rate = (ids: string, value: string) =>
 async function main() {
   const passwordHash = await bcrypt.hash(PASSWORD, 12);
 
-  /* ── departments and programs ── */
+  /* ── the university, its departments and programs ── */
+  const university = await prisma.university.upsert({
+    where: { name: "Lyceum-Northwestern University" },
+    create: { name: "Lyceum-Northwestern University" },
+    update: {},
+  });
   const dept = (name: string) =>
-    prisma.department.upsert({ where: { name }, create: { name }, update: {} });
+    prisma.department.upsert({
+      where: { name },
+      create: { name, universityId: university.id },
+      update: { universityId: university.id },
+    });
   const prog = (departmentId: string, name: string) =>
     prisma.program.upsert({
       where: { departmentId_name: { departmentId, name } },
@@ -110,6 +119,77 @@ async function main() {
     },
   ];
   const grads: Record<string, { userId: string; graduateId: string }> = {};
+
+  /* ── department coordinators ── */
+  const coordinators = [
+    {
+      key: "coord_cics",
+      email: "coord.cics@gradlink.test",
+      firstName: "CICS",
+      lastName: "Coordinator",
+      dept: cics,
+    },
+    {
+      key: "coord_nursing",
+      email: "coord.nursing@gradlink.test",
+      firstName: "Nursing",
+      lastName: "Coordinator",
+      dept: nursing,
+    },
+    {
+      key: "coord_pharmacy",
+      email: "coord.pharmacy@gradlink.test",
+      firstName: "Pharmacy",
+      lastName: "Coordinator",
+      dept: pharmacy,
+    },
+  ];
+
+  const coordUsers: Record<string, string> = {};
+  for (const c of coordinators) {
+    const user = await prisma.user.upsert({
+      where: { email: c.email },
+      create: {
+        email: c.email,
+        passwordHash,
+        role: "DEPARTMENT_COORDINATOR",
+        status: "ACTIVE",
+        emailVerifiedAt: ago(60),
+        consentedAt: ago(60),
+        consentVersion: "2026-11",
+        departmentId: c.dept.id,
+      },
+      update: {
+        passwordHash,
+        role: "DEPARTMENT_COORDINATOR",
+        status: "ACTIVE",
+        sessionVersion: 0,
+        departmentId: c.dept.id,
+      },
+    });
+    coordUsers[c.key] = user.id;
+  }
+
+  /* ── university coordinator (single) ── */
+  const uniCoord = await prisma.user.upsert({
+    where: { email: "coord.university@gradlink.test" },
+    create: {
+      email: "coord.university@gradlink.test",
+      passwordHash,
+      role: "UNIVERSITY_COORDINATOR",
+      status: "ACTIVE",
+      emailVerifiedAt: ago(60),
+      consentedAt: ago(60),
+      consentVersion: "2026-11",
+    },
+    update: {
+      passwordHash,
+      role: "UNIVERSITY_COORDINATOR",
+      status: "ACTIVE",
+      sessionVersion: 0,
+    },
+  });
+
   for (const p of people) {
     const user = await prisma.user.upsert({
       where: { email: p.email },
@@ -629,12 +709,20 @@ async function main() {
   });
 
   console.log(
-    "\nSeeded 3 graduates. Sign in at /login with password " + PASSWORD + "\n",
+    "\nSeeded 3 graduates + 3 department coordinators + 1 university coordinator. Sign in at /login with password " + PASSWORD + "\n",
   );
   for (const p of people)
     console.log(
-      `  ${p.email.padEnd(30)} ${p.firstName} ${p.lastName}, ${p.program.name}, ${p.graduationYear}`,
+      `  ${p.email.padEnd(38)} ${p.firstName} ${p.lastName}, ${p.program.name}, ${p.graduationYear}`,
     );
+  console.log("");
+  console.log("  Department Coordinators:");
+  console.log(`  ${"coord.cics@gradlink.test".padEnd(38)} CICS Coordinator, College of Information and Computing Studies`);
+  console.log(`  ${"coord.nursing@gradlink.test".padEnd(38)} Nursing Coordinator, College of Nursing`);
+  console.log(`  ${"coord.pharmacy@gradlink.test".padEnd(38)} Pharmacy Coordinator, College of Pharmacy`);
+  console.log("");
+  console.log("  University Coordinator:");
+  console.log(`  ${"coord.university@gradlink.test".padEnd(38)} University Coordinator`);
   console.log("");
 }
 

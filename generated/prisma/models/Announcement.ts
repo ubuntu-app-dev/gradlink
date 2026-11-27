@@ -30,7 +30,16 @@ export type AnnouncementMinAggregateOutputType = {
   body: string | null
   scope: $Enums.AnnouncementScope | null
   departmentId: string | null
+  universityId: string | null
   publishedAt: Date | null
+  archivedAt: Date | null
+  approvalStatus: $Enums.ApprovalStatus | null
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AnnouncementMaxAggregateOutputType = {
@@ -39,7 +48,16 @@ export type AnnouncementMaxAggregateOutputType = {
   body: string | null
   scope: $Enums.AnnouncementScope | null
   departmentId: string | null
+  universityId: string | null
   publishedAt: Date | null
+  archivedAt: Date | null
+  approvalStatus: $Enums.ApprovalStatus | null
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AnnouncementCountAggregateOutputType = {
@@ -48,7 +66,16 @@ export type AnnouncementCountAggregateOutputType = {
   body: number
   scope: number
   departmentId: number
+  universityId: number
   publishedAt: number
+  archivedAt: number
+  approvalStatus: number
+  createdById: number
+  reviewedById: number
+  reviewedAt: number
+  reviewNote: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -59,7 +86,16 @@ export type AnnouncementMinAggregateInputType = {
   body?: true
   scope?: true
   departmentId?: true
+  universityId?: true
   publishedAt?: true
+  archivedAt?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AnnouncementMaxAggregateInputType = {
@@ -68,7 +104,16 @@ export type AnnouncementMaxAggregateInputType = {
   body?: true
   scope?: true
   departmentId?: true
+  universityId?: true
   publishedAt?: true
+  archivedAt?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AnnouncementCountAggregateInputType = {
@@ -77,7 +122,16 @@ export type AnnouncementCountAggregateInputType = {
   body?: true
   scope?: true
   departmentId?: true
+  universityId?: true
   publishedAt?: true
+  archivedAt?: true
+  approvalStatus?: true
+  createdById?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -159,7 +213,16 @@ export type AnnouncementGroupByOutputType = {
   body: string
   scope: $Enums.AnnouncementScope
   departmentId: string | null
-  publishedAt: Date
+  universityId: string | null
+  publishedAt: Date | null
+  archivedAt: Date | null
+  approvalStatus: $Enums.ApprovalStatus
+  createdById: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  createdAt: Date
+  updatedAt: Date
   _count: AnnouncementCountAggregateOutputType | null
   _min: AnnouncementMinAggregateOutputType | null
   _max: AnnouncementMaxAggregateOutputType | null
@@ -189,8 +252,20 @@ export type AnnouncementWhereInput = {
   body?: Prisma.StringFilter<"Announcement"> | string
   scope?: Prisma.EnumAnnouncementScopeFilter<"Announcement"> | $Enums.AnnouncementScope
   departmentId?: Prisma.StringNullableFilter<"Announcement"> | string | null
-  publishedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  universityId?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"Announcement"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type AnnouncementOrderByWithRelationInput = {
@@ -199,8 +274,20 @@ export type AnnouncementOrderByWithRelationInput = {
   body?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   department?: Prisma.DepartmentOrderByWithRelationInput
+  university?: Prisma.UniversityOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  reviewedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type AnnouncementWhereUniqueInput = Prisma.AtLeast<{
@@ -212,8 +299,20 @@ export type AnnouncementWhereUniqueInput = Prisma.AtLeast<{
   body?: Prisma.StringFilter<"Announcement"> | string
   scope?: Prisma.EnumAnnouncementScopeFilter<"Announcement"> | $Enums.AnnouncementScope
   departmentId?: Prisma.StringNullableFilter<"Announcement"> | string | null
-  publishedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  universityId?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"Announcement"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type AnnouncementOrderByWithAggregationInput = {
@@ -222,7 +321,16 @@ export type AnnouncementOrderByWithAggregationInput = {
   body?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.AnnouncementCountOrderByAggregateInput
   _max?: Prisma.AnnouncementMaxOrderByAggregateInput
   _min?: Prisma.AnnouncementMinOrderByAggregateInput
@@ -237,7 +345,16 @@ export type AnnouncementScalarWhereWithAggregatesInput = {
   body?: Prisma.StringWithAggregatesFilter<"Announcement"> | string
   scope?: Prisma.EnumAnnouncementScopeWithAggregatesFilter<"Announcement"> | $Enums.AnnouncementScope
   departmentId?: Prisma.StringNullableWithAggregatesFilter<"Announcement"> | string | null
-  publishedAt?: Prisma.DateTimeWithAggregatesFilter<"Announcement"> | Date | string
+  universityId?: Prisma.StringNullableWithAggregatesFilter<"Announcement"> | string | null
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Announcement"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Announcement"> | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusWithAggregatesFilter<"Announcement"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Announcement"> | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"Announcement"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Announcement"> | Date | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"Announcement"> | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Announcement"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Announcement"> | Date | string
 }
 
 export type AnnouncementCreateInput = {
@@ -245,8 +362,17 @@ export type AnnouncementCreateInput = {
   title: string
   body: string
   scope: $Enums.AnnouncementScope
-  publishedAt?: Date | string
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutAnnouncementsInput
+  university?: Prisma.UniversityCreateNestedOneWithoutAnnouncementsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsReviewedInput
 }
 
 export type AnnouncementUncheckedCreateInput = {
@@ -255,7 +381,16 @@ export type AnnouncementUncheckedCreateInput = {
   body: string
   scope: $Enums.AnnouncementScope
   departmentId?: string | null
-  publishedAt?: Date | string
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnnouncementUpdateInput = {
@@ -263,8 +398,17 @@ export type AnnouncementUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutAnnouncementsNestedInput
+  university?: Prisma.UniversityUpdateOneWithoutAnnouncementsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAnnouncementsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutAnnouncementsReviewedNestedInput
 }
 
 export type AnnouncementUncheckedUpdateInput = {
@@ -273,7 +417,16 @@ export type AnnouncementUncheckedUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnnouncementCreateManyInput = {
@@ -282,7 +435,16 @@ export type AnnouncementCreateManyInput = {
   body: string
   scope: $Enums.AnnouncementScope
   departmentId?: string | null
-  publishedAt?: Date | string
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnnouncementUpdateManyMutationInput = {
@@ -290,7 +452,13 @@ export type AnnouncementUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnnouncementUncheckedUpdateManyInput = {
@@ -299,7 +467,16 @@ export type AnnouncementUncheckedUpdateManyInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnnouncementListRelationFilter = {
@@ -318,7 +495,16 @@ export type AnnouncementCountOrderByAggregateInput = {
   body?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnnouncementMaxOrderByAggregateInput = {
@@ -327,7 +513,16 @@ export type AnnouncementMaxOrderByAggregateInput = {
   body?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnnouncementMinOrderByAggregateInput = {
@@ -336,7 +531,16 @@ export type AnnouncementMinOrderByAggregateInput = {
   body?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
+  approvalStatus?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnnouncementCreateNestedManyWithoutDepartmentInput = {
@@ -381,8 +585,138 @@ export type AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput = {
   deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
 }
 
+export type AnnouncementCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput> | Prisma.AnnouncementCreateWithoutCreatedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput | Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyCreatedByInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput> | Prisma.AnnouncementCreateWithoutReviewedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput | Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyReviewedByInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput> | Prisma.AnnouncementCreateWithoutCreatedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput | Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyCreatedByInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput> | Prisma.AnnouncementCreateWithoutReviewedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput | Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyReviewedByInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput> | Prisma.AnnouncementCreateWithoutCreatedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput | Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyCreatedByInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutCreatedByInput | Prisma.AnnouncementUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
+}
+
+export type AnnouncementUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput> | Prisma.AnnouncementCreateWithoutReviewedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput | Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyReviewedByInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutReviewedByInput | Prisma.AnnouncementUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput> | Prisma.AnnouncementCreateWithoutCreatedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput | Prisma.AnnouncementCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyCreatedByInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutCreatedByInput | Prisma.AnnouncementUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput> | Prisma.AnnouncementCreateWithoutReviewedByInput[] | Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput | Prisma.AnnouncementCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.AnnouncementCreateManyReviewedByInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutReviewedByInput | Prisma.AnnouncementUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
+}
+
 export type EnumAnnouncementScopeFieldUpdateOperationsInput = {
   set?: $Enums.AnnouncementScope
+}
+
+export type EnumApprovalStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ApprovalStatus
+}
+
+export type AnnouncementCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput> | Prisma.AnnouncementCreateWithoutUniversityInput[] | Prisma.AnnouncementUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutUniversityInput | Prisma.AnnouncementCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.AnnouncementCreateManyUniversityInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementUncheckedCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput> | Prisma.AnnouncementCreateWithoutUniversityInput[] | Prisma.AnnouncementUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutUniversityInput | Prisma.AnnouncementCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.AnnouncementCreateManyUniversityInputEnvelope
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+}
+
+export type AnnouncementUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput> | Prisma.AnnouncementCreateWithoutUniversityInput[] | Prisma.AnnouncementUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutUniversityInput | Prisma.AnnouncementCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutUniversityInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.AnnouncementCreateManyUniversityInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutUniversityInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutUniversityInput | Prisma.AnnouncementUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput> | Prisma.AnnouncementCreateWithoutUniversityInput[] | Prisma.AnnouncementUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AnnouncementCreateOrConnectWithoutUniversityInput | Prisma.AnnouncementCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.AnnouncementUpsertWithWhereUniqueWithoutUniversityInput | Prisma.AnnouncementUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.AnnouncementCreateManyUniversityInputEnvelope
+  set?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  disconnect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  delete?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  connect?: Prisma.AnnouncementWhereUniqueInput | Prisma.AnnouncementWhereUniqueInput[]
+  update?: Prisma.AnnouncementUpdateWithWhereUniqueWithoutUniversityInput | Prisma.AnnouncementUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.AnnouncementUpdateManyWithWhereWithoutUniversityInput | Prisma.AnnouncementUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.AnnouncementScalarWhereInput | Prisma.AnnouncementScalarWhereInput[]
 }
 
 export type AnnouncementCreateWithoutDepartmentInput = {
@@ -390,7 +724,16 @@ export type AnnouncementCreateWithoutDepartmentInput = {
   title: string
   body: string
   scope: $Enums.AnnouncementScope
-  publishedAt?: Date | string
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutAnnouncementsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsReviewedInput
 }
 
 export type AnnouncementUncheckedCreateWithoutDepartmentInput = {
@@ -398,7 +741,16 @@ export type AnnouncementUncheckedCreateWithoutDepartmentInput = {
   title: string
   body: string
   scope: $Enums.AnnouncementScope
-  publishedAt?: Date | string
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnnouncementCreateOrConnectWithoutDepartmentInput = {
@@ -436,7 +788,196 @@ export type AnnouncementScalarWhereInput = {
   body?: Prisma.StringFilter<"Announcement"> | string
   scope?: Prisma.EnumAnnouncementScopeFilter<"Announcement"> | $Enums.AnnouncementScope
   departmentId?: Prisma.StringNullableFilter<"Announcement"> | string | null
-  publishedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  universityId?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFilter<"Announcement"> | $Enums.ApprovalStatus
+  createdById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Announcement"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"Announcement"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Announcement"> | Date | string
+}
+
+export type AnnouncementCreateWithoutCreatedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutAnnouncementsInput
+  university?: Prisma.UniversityCreateNestedOneWithoutAnnouncementsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsReviewedInput
+}
+
+export type AnnouncementUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput>
+}
+
+export type AnnouncementCreateManyCreatedByInputEnvelope = {
+  data: Prisma.AnnouncementCreateManyCreatedByInput | Prisma.AnnouncementCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AnnouncementCreateWithoutReviewedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutAnnouncementsInput
+  university?: Prisma.UniversityCreateNestedOneWithoutAnnouncementsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsCreatedInput
+}
+
+export type AnnouncementUncheckedCreateWithoutReviewedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput>
+}
+
+export type AnnouncementCreateManyReviewedByInputEnvelope = {
+  data: Prisma.AnnouncementCreateManyReviewedByInput | Prisma.AnnouncementCreateManyReviewedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AnnouncementUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  update: Prisma.XOR<Prisma.AnnouncementUpdateWithoutCreatedByInput, Prisma.AnnouncementUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutCreatedByInput, Prisma.AnnouncementUncheckedCreateWithoutCreatedByInput>
+}
+
+export type AnnouncementUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateWithoutCreatedByInput, Prisma.AnnouncementUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type AnnouncementUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.AnnouncementScalarWhereInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateManyMutationInput, Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type AnnouncementUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  update: Prisma.XOR<Prisma.AnnouncementUpdateWithoutReviewedByInput, Prisma.AnnouncementUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutReviewedByInput, Prisma.AnnouncementUncheckedCreateWithoutReviewedByInput>
+}
+
+export type AnnouncementUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateWithoutReviewedByInput, Prisma.AnnouncementUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type AnnouncementUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.AnnouncementScalarWhereInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateManyMutationInput, Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByInput>
+}
+
+export type AnnouncementCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutAnnouncementsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsCreatedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutAnnouncementsReviewedInput
+}
+
+export type AnnouncementUncheckedCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementCreateOrConnectWithoutUniversityInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput>
+}
+
+export type AnnouncementCreateManyUniversityInputEnvelope = {
+  data: Prisma.AnnouncementCreateManyUniversityInput | Prisma.AnnouncementCreateManyUniversityInput[]
+  skipDuplicates?: boolean
+}
+
+export type AnnouncementUpsertWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  update: Prisma.XOR<Prisma.AnnouncementUpdateWithoutUniversityInput, Prisma.AnnouncementUncheckedUpdateWithoutUniversityInput>
+  create: Prisma.XOR<Prisma.AnnouncementCreateWithoutUniversityInput, Prisma.AnnouncementUncheckedCreateWithoutUniversityInput>
+}
+
+export type AnnouncementUpdateWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.AnnouncementWhereUniqueInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateWithoutUniversityInput, Prisma.AnnouncementUncheckedUpdateWithoutUniversityInput>
+}
+
+export type AnnouncementUpdateManyWithWhereWithoutUniversityInput = {
+  where: Prisma.AnnouncementScalarWhereInput
+  data: Prisma.XOR<Prisma.AnnouncementUpdateManyMutationInput, Prisma.AnnouncementUncheckedUpdateManyWithoutUniversityInput>
 }
 
 export type AnnouncementCreateManyDepartmentInput = {
@@ -444,7 +985,16 @@ export type AnnouncementCreateManyDepartmentInput = {
   title: string
   body: string
   scope: $Enums.AnnouncementScope
-  publishedAt?: Date | string
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnnouncementUpdateWithoutDepartmentInput = {
@@ -452,7 +1002,16 @@ export type AnnouncementUpdateWithoutDepartmentInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutAnnouncementsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAnnouncementsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutAnnouncementsReviewedNestedInput
 }
 
 export type AnnouncementUncheckedUpdateWithoutDepartmentInput = {
@@ -460,7 +1019,16 @@ export type AnnouncementUncheckedUpdateWithoutDepartmentInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnnouncementUncheckedUpdateManyWithoutDepartmentInput = {
@@ -468,7 +1036,220 @@ export type AnnouncementUncheckedUpdateManyWithoutDepartmentInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementCreateManyCreatedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementCreateManyReviewedByInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  universityId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutAnnouncementsNestedInput
+  university?: Prisma.UniversityUpdateOneWithoutAnnouncementsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutAnnouncementsReviewedNestedInput
+}
+
+export type AnnouncementUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutAnnouncementsNestedInput
+  university?: Prisma.UniversityUpdateOneWithoutAnnouncementsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAnnouncementsCreatedNestedInput
+}
+
+export type AnnouncementUncheckedUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementCreateManyUniversityInput = {
+  id?: string
+  title: string
+  body: string
+  scope: $Enums.AnnouncementScope
+  departmentId?: string | null
+  publishedAt?: Date | string | null
+  archivedAt?: Date | string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  createdById?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnnouncementUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutAnnouncementsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAnnouncementsCreatedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutAnnouncementsReviewedNestedInput
+}
+
+export type AnnouncementUncheckedUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AnnouncementUncheckedUpdateManyWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAnnouncementScopeFieldUpdateOperationsInput | $Enums.AnnouncementScope
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -479,8 +1260,20 @@ export type AnnouncementSelect<ExtArgs extends runtime.Types.Extensions.Internal
   body?: boolean
   scope?: boolean
   departmentId?: boolean
+  universityId?: boolean
   publishedAt?: boolean
+  archivedAt?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["announcement"]>
 
 export type AnnouncementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -489,8 +1282,20 @@ export type AnnouncementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   body?: boolean
   scope?: boolean
   departmentId?: boolean
+  universityId?: boolean
   publishedAt?: boolean
+  archivedAt?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["announcement"]>
 
 export type AnnouncementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -499,8 +1304,20 @@ export type AnnouncementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   body?: boolean
   scope?: boolean
   departmentId?: boolean
+  universityId?: boolean
   publishedAt?: boolean
+  archivedAt?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["announcement"]>
 
 export type AnnouncementSelectScalar = {
@@ -509,24 +1326,45 @@ export type AnnouncementSelectScalar = {
   body?: boolean
   scope?: boolean
   departmentId?: boolean
+  universityId?: boolean
   publishedAt?: boolean
+  archivedAt?: boolean
+  approvalStatus?: boolean
+  createdById?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type AnnouncementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "body" | "scope" | "departmentId" | "publishedAt", ExtArgs["result"]["announcement"]>
+export type AnnouncementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "body" | "scope" | "departmentId" | "universityId" | "publishedAt" | "archivedAt" | "approvalStatus" | "createdById" | "reviewedById" | "reviewedAt" | "reviewNote" | "createdAt" | "updatedAt", ExtArgs["result"]["announcement"]>
 export type AnnouncementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }
 export type AnnouncementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }
 export type AnnouncementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.Announcement$departmentArgs<ExtArgs>
+  university?: boolean | Prisma.Announcement$universityArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Announcement$createdByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Announcement$reviewedByArgs<ExtArgs>
 }
 
 export type $AnnouncementPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Announcement"
   objects: {
     department: Prisma.$DepartmentPayload<ExtArgs> | null
+    university: Prisma.$UniversityPayload<ExtArgs> | null
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
+    reviewedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -534,7 +1372,16 @@ export type $AnnouncementPayload<ExtArgs extends runtime.Types.Extensions.Intern
     body: string
     scope: $Enums.AnnouncementScope
     departmentId: string | null
-    publishedAt: Date
+    universityId: string | null
+    publishedAt: Date | null
+    archivedAt: Date | null
+    approvalStatus: $Enums.ApprovalStatus
+    createdById: string | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    reviewNote: string | null
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["announcement"]>
   composites: {}
 }
@@ -930,6 +1777,9 @@ readonly fields: AnnouncementFieldRefs;
 export interface Prisma__AnnouncementClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   department<T extends Prisma.Announcement$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Announcement$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  university<T extends Prisma.Announcement$universityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Announcement$universityArgs<ExtArgs>>): Prisma.Prisma__UniversityClient<runtime.Types.Result.GetResult<Prisma.$UniversityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Announcement$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Announcement$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewedBy<T extends Prisma.Announcement$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Announcement$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -964,7 +1814,16 @@ export interface AnnouncementFieldRefs {
   readonly body: Prisma.FieldRef<"Announcement", 'String'>
   readonly scope: Prisma.FieldRef<"Announcement", 'AnnouncementScope'>
   readonly departmentId: Prisma.FieldRef<"Announcement", 'String'>
+  readonly universityId: Prisma.FieldRef<"Announcement", 'String'>
   readonly publishedAt: Prisma.FieldRef<"Announcement", 'DateTime'>
+  readonly archivedAt: Prisma.FieldRef<"Announcement", 'DateTime'>
+  readonly approvalStatus: Prisma.FieldRef<"Announcement", 'ApprovalStatus'>
+  readonly createdById: Prisma.FieldRef<"Announcement", 'String'>
+  readonly reviewedById: Prisma.FieldRef<"Announcement", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"Announcement", 'DateTime'>
+  readonly reviewNote: Prisma.FieldRef<"Announcement", 'String'>
+  readonly createdAt: Prisma.FieldRef<"Announcement", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Announcement", 'DateTime'>
 }
     
 
@@ -1382,6 +2241,63 @@ export type Announcement$departmentArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.DepartmentInclude<ExtArgs> | null
   where?: Prisma.DepartmentWhereInput
+}
+
+/**
+ * Announcement.university
+ */
+export type Announcement$universityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the University
+   */
+  select?: Prisma.UniversitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the University
+   */
+  omit?: Prisma.UniversityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UniversityInclude<ExtArgs> | null
+  where?: Prisma.UniversityWhereInput
+}
+
+/**
+ * Announcement.createdBy
+ */
+export type Announcement$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Announcement.reviewedBy
+ */
+export type Announcement$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

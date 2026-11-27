@@ -1,5 +1,12 @@
 /* One place for what counts as an acceptable diploma upload. Used by the form and re-checked on the server. */
 
+/**
+ * Private file storage isn't connected yet (see lib/uploads/diploma-storage.ts). Until it is, registration doesn't ask
+ * for a diploma: the department coordinator confirms the claim against the registrar's record and the graduate's note.
+ * Set this to true once uploads really reach storage.
+ */
+export const DIPLOMA_UPLOADS_ENABLED = false;
+
 export const DIPLOMA_MAX_BYTES = 5 * 1024 * 1024;
 export const DIPLOMA_TYPES = [
   "application/pdf",

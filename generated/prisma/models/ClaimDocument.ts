@@ -38,6 +38,7 @@ export type ClaimDocumentMinAggregateOutputType = {
   id: string | null
   reviewId: string | null
   storageKey: string | null
+  fileName: string | null
   mimeType: string | null
   sizeBytes: number | null
   scanStatus: $Enums.DocumentScanStatus | null
@@ -50,6 +51,7 @@ export type ClaimDocumentMaxAggregateOutputType = {
   id: string | null
   reviewId: string | null
   storageKey: string | null
+  fileName: string | null
   mimeType: string | null
   sizeBytes: number | null
   scanStatus: $Enums.DocumentScanStatus | null
@@ -62,6 +64,7 @@ export type ClaimDocumentCountAggregateOutputType = {
   id: number
   reviewId: number
   storageKey: number
+  fileName: number
   mimeType: number
   sizeBytes: number
   scanStatus: number
@@ -84,6 +87,7 @@ export type ClaimDocumentMinAggregateInputType = {
   id?: true
   reviewId?: true
   storageKey?: true
+  fileName?: true
   mimeType?: true
   sizeBytes?: true
   scanStatus?: true
@@ -96,6 +100,7 @@ export type ClaimDocumentMaxAggregateInputType = {
   id?: true
   reviewId?: true
   storageKey?: true
+  fileName?: true
   mimeType?: true
   sizeBytes?: true
   scanStatus?: true
@@ -108,6 +113,7 @@ export type ClaimDocumentCountAggregateInputType = {
   id?: true
   reviewId?: true
   storageKey?: true
+  fileName?: true
   mimeType?: true
   sizeBytes?: true
   scanStatus?: true
@@ -207,6 +213,7 @@ export type ClaimDocumentGroupByOutputType = {
   id: string
   reviewId: string | null
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus: $Enums.DocumentScanStatus
@@ -242,6 +249,7 @@ export type ClaimDocumentWhereInput = {
   id?: Prisma.StringFilter<"ClaimDocument"> | string
   reviewId?: Prisma.StringNullableFilter<"ClaimDocument"> | string | null
   storageKey?: Prisma.StringFilter<"ClaimDocument"> | string
+  fileName?: Prisma.StringFilter<"ClaimDocument"> | string
   mimeType?: Prisma.StringFilter<"ClaimDocument"> | string
   sizeBytes?: Prisma.IntFilter<"ClaimDocument"> | number
   scanStatus?: Prisma.EnumDocumentScanStatusFilter<"ClaimDocument"> | $Enums.DocumentScanStatus
@@ -255,6 +263,7 @@ export type ClaimDocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   reviewId?: Prisma.SortOrderInput | Prisma.SortOrder
   storageKey?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
   scanStatus?: Prisma.SortOrder
@@ -271,6 +280,7 @@ export type ClaimDocumentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ClaimDocumentWhereInput[]
   NOT?: Prisma.ClaimDocumentWhereInput | Prisma.ClaimDocumentWhereInput[]
   reviewId?: Prisma.StringNullableFilter<"ClaimDocument"> | string | null
+  fileName?: Prisma.StringFilter<"ClaimDocument"> | string
   mimeType?: Prisma.StringFilter<"ClaimDocument"> | string
   sizeBytes?: Prisma.IntFilter<"ClaimDocument"> | number
   scanStatus?: Prisma.EnumDocumentScanStatusFilter<"ClaimDocument"> | $Enums.DocumentScanStatus
@@ -284,6 +294,7 @@ export type ClaimDocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   reviewId?: Prisma.SortOrderInput | Prisma.SortOrder
   storageKey?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
   scanStatus?: Prisma.SortOrder
@@ -304,6 +315,7 @@ export type ClaimDocumentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ClaimDocument"> | string
   reviewId?: Prisma.StringNullableWithAggregatesFilter<"ClaimDocument"> | string | null
   storageKey?: Prisma.StringWithAggregatesFilter<"ClaimDocument"> | string
+  fileName?: Prisma.StringWithAggregatesFilter<"ClaimDocument"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"ClaimDocument"> | string
   sizeBytes?: Prisma.IntWithAggregatesFilter<"ClaimDocument"> | number
   scanStatus?: Prisma.EnumDocumentScanStatusWithAggregatesFilter<"ClaimDocument"> | $Enums.DocumentScanStatus
@@ -315,6 +327,7 @@ export type ClaimDocumentScalarWhereWithAggregatesInput = {
 export type ClaimDocumentCreateInput = {
   id?: string
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -328,6 +341,7 @@ export type ClaimDocumentUncheckedCreateInput = {
   id?: string
   reviewId?: string | null
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -339,6 +353,7 @@ export type ClaimDocumentUncheckedCreateInput = {
 export type ClaimDocumentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -352,6 +367,7 @@ export type ClaimDocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reviewId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -364,6 +380,7 @@ export type ClaimDocumentCreateManyInput = {
   id?: string
   reviewId?: string | null
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -375,6 +392,7 @@ export type ClaimDocumentCreateManyInput = {
 export type ClaimDocumentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -387,6 +405,7 @@ export type ClaimDocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reviewId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -409,6 +428,7 @@ export type ClaimDocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   reviewId?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
   scanStatus?: Prisma.SortOrder
@@ -425,6 +445,7 @@ export type ClaimDocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   reviewId?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
   scanStatus?: Prisma.SortOrder
@@ -437,6 +458,7 @@ export type ClaimDocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   reviewId?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
   scanStatus?: Prisma.SortOrder
@@ -498,6 +520,7 @@ export type EnumDocumentScanStatusFieldUpdateOperationsInput = {
 export type ClaimDocumentCreateWithoutReviewInput = {
   id?: string
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -509,6 +532,7 @@ export type ClaimDocumentCreateWithoutReviewInput = {
 export type ClaimDocumentUncheckedCreateWithoutReviewInput = {
   id?: string
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -550,6 +574,7 @@ export type ClaimDocumentScalarWhereInput = {
   id?: Prisma.StringFilter<"ClaimDocument"> | string
   reviewId?: Prisma.StringNullableFilter<"ClaimDocument"> | string | null
   storageKey?: Prisma.StringFilter<"ClaimDocument"> | string
+  fileName?: Prisma.StringFilter<"ClaimDocument"> | string
   mimeType?: Prisma.StringFilter<"ClaimDocument"> | string
   sizeBytes?: Prisma.IntFilter<"ClaimDocument"> | number
   scanStatus?: Prisma.EnumDocumentScanStatusFilter<"ClaimDocument"> | $Enums.DocumentScanStatus
@@ -561,6 +586,7 @@ export type ClaimDocumentScalarWhereInput = {
 export type ClaimDocumentCreateManyReviewInput = {
   id?: string
   storageKey: string
+  fileName: string
   mimeType: string
   sizeBytes: number
   scanStatus?: $Enums.DocumentScanStatus
@@ -572,6 +598,7 @@ export type ClaimDocumentCreateManyReviewInput = {
 export type ClaimDocumentUpdateWithoutReviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -583,6 +610,7 @@ export type ClaimDocumentUpdateWithoutReviewInput = {
 export type ClaimDocumentUncheckedUpdateWithoutReviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -594,6 +622,7 @@ export type ClaimDocumentUncheckedUpdateWithoutReviewInput = {
 export type ClaimDocumentUncheckedUpdateManyWithoutReviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
   scanStatus?: Prisma.EnumDocumentScanStatusFieldUpdateOperationsInput | $Enums.DocumentScanStatus
@@ -608,6 +637,7 @@ export type ClaimDocumentSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   reviewId?: boolean
   storageKey?: boolean
+  fileName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
   scanStatus?: boolean
@@ -621,6 +651,7 @@ export type ClaimDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   reviewId?: boolean
   storageKey?: boolean
+  fileName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
   scanStatus?: boolean
@@ -634,6 +665,7 @@ export type ClaimDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   reviewId?: boolean
   storageKey?: boolean
+  fileName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
   scanStatus?: boolean
@@ -647,6 +679,7 @@ export type ClaimDocumentSelectScalar = {
   id?: boolean
   reviewId?: boolean
   storageKey?: boolean
+  fileName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
   scanStatus?: boolean
@@ -655,7 +688,7 @@ export type ClaimDocumentSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ClaimDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reviewId" | "storageKey" | "mimeType" | "sizeBytes" | "scanStatus" | "uploadedAt" | "deleteAfter" | "deletedAt", ExtArgs["result"]["claimDocument"]>
+export type ClaimDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reviewId" | "storageKey" | "fileName" | "mimeType" | "sizeBytes" | "scanStatus" | "uploadedAt" | "deleteAfter" | "deletedAt", ExtArgs["result"]["claimDocument"]>
 export type ClaimDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   review?: boolean | Prisma.ClaimDocument$reviewArgs<ExtArgs>
 }
@@ -675,6 +708,7 @@ export type $ClaimDocumentPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     reviewId: string | null
     storageKey: string
+    fileName: string
     mimeType: string
     sizeBytes: number
     scanStatus: $Enums.DocumentScanStatus
@@ -1108,6 +1142,7 @@ export interface ClaimDocumentFieldRefs {
   readonly id: Prisma.FieldRef<"ClaimDocument", 'String'>
   readonly reviewId: Prisma.FieldRef<"ClaimDocument", 'String'>
   readonly storageKey: Prisma.FieldRef<"ClaimDocument", 'String'>
+  readonly fileName: Prisma.FieldRef<"ClaimDocument", 'String'>
   readonly mimeType: Prisma.FieldRef<"ClaimDocument", 'String'>
   readonly sizeBytes: Prisma.FieldRef<"ClaimDocument", 'Int'>
   readonly scanStatus: Prisma.FieldRef<"ClaimDocument", 'DocumentScanStatus'>

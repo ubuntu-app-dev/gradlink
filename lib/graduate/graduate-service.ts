@@ -165,8 +165,12 @@ async function surveysFor(me: Me): Promise<SurveyAssignment[]> {
 }
 
 async function announcementsFor(me: Me, take: number): Promise<Announcement[]> {
+  // Only what has been approved, is published (not a draft or scheduled for later) and isn't archived.
   const rows = await prisma.announcement.findMany({
     where: {
+      approvalStatus: "APPROVED",
+      archivedAt: null,
+      publishedAt: { lte: new Date() },
       OR: [
         { scope: "UNIVERSITY" },
         { scope: "DEPARTMENT", departmentId: me.departmentId },
@@ -179,7 +183,7 @@ async function announcementsFor(me: Me, take: number): Promise<Announcement[]> {
     id: a.id,
     title: a.title,
     source: a.scope === "UNIVERSITY" ? "University" : "Department",
-    dateLabel: shortDate(a.publishedAt),
+    dateLabel: a.publishedAt ? shortDate(a.publishedAt) : "Draft",
     excerpt: excerpt(a.body),
   }));
 }
@@ -202,11 +206,19 @@ async function notificationsFor(
   }));
 }
 
+/** University-wide jobs, plus this graduate's own department's, once the university coordinator approved them. */
+const visibleJob = (me: Me) => ({
+  approvalStatus: "APPROVED" as const,
+  OR: [{ departmentId: null }, { departmentId: me.departmentId }],
+});
+/** University-wide events plus this graduate's own department's. */
+const visibleEvent = (me: Me) => ({ OR: [{ departmentId: null }, { departmentId: me.departmentId }] });
+
 async function jobsFor(me: Me, take: number): Promise<JobPosting[]> {
   const now = Date.now();
   const [jobs, saved] = await Promise.all([
     prisma.jobPosting.findMany({
-      where: { active: true },
+      where: { active: true, ...visibleJob(me) },
       orderBy: { postedAt: "desc" },
       take,
     }),
@@ -253,7 +265,7 @@ export const readEvents = () =>
   load(async (me): Promise<GraduateEvent[]> => {
     const [events, mine] = await Promise.all([
       prisma.alumniEvent.findMany({
-        where: { startsAt: { gte: new Date() } },
+        where: { startsAt: { gte: new Date() }, ...visibleEvent(me) },
         orderBy: { startsAt: "asc" },
         take: 50,
       }),
@@ -310,8 +322,8 @@ const saveProfile = (data: Prisma.GraduateProfileUncheckedUpdateInput) =>
     await prisma.graduateProfile.upsert({
       where: { graduateId: me.graduateId },
       create: {
-        graduateId: me.graduateId,
         ...(data as Prisma.GraduateProfileUncheckedCreateInput),
+        graduateId: me.graduateId,
       },
       update: data,
     });
@@ -361,7 +373,7 @@ export const saveEmployment = (input: EmploymentInput) =>
 export const toggleSavedJob = (jobId: string) =>
   change(async (me) => {
     const job = await prisma.jobPosting.findFirst({
-      where: { id: jobId, active: true },
+      where: { id: jobId, active: true, ...visibleJob(me) },
       select: { id: true },
     });
     if (!job) return { ok: false, message: "That job is no longer listed." };
@@ -378,7 +390,7 @@ export const toggleSavedJob = (jobId: string) =>
 export const toggleEvent = (eventId: string) =>
   change(async (me) => {
     const event = await prisma.alumniEvent.findFirst({
-      where: { id: eventId, startsAt: { gte: new Date() } },
+      where: { id: eventId, startsAt: { gte: new Date() }, ...visibleEvent(me) },
       select: { id: true },
     });
     if (!event)

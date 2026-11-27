@@ -28,18 +28,21 @@ export type DepartmentMinAggregateOutputType = {
   id: string | null
   name: string | null
   active: boolean | null
+  universityId: string | null
 }
 
 export type DepartmentMaxAggregateOutputType = {
   id: string | null
   name: string | null
   active: boolean | null
+  universityId: string | null
 }
 
 export type DepartmentCountAggregateOutputType = {
   id: number
   name: number
   active: number
+  universityId: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type DepartmentMinAggregateInputType = {
   id?: true
   name?: true
   active?: true
+  universityId?: true
 }
 
 export type DepartmentMaxAggregateInputType = {
   id?: true
   name?: true
   active?: true
+  universityId?: true
 }
 
 export type DepartmentCountAggregateInputType = {
   id?: true
   name?: true
   active?: true
+  universityId?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type DepartmentGroupByOutputType = {
   id: string
   name: string
   active: boolean
+  universityId: string | null
   _count: DepartmentCountAggregateOutputType | null
   _min: DepartmentMinAggregateOutputType | null
   _max: DepartmentMaxAggregateOutputType | null
@@ -166,20 +173,28 @@ export type DepartmentWhereInput = {
   id?: Prisma.StringFilter<"Department"> | string
   name?: Prisma.StringFilter<"Department"> | string
   active?: Prisma.BoolFilter<"Department"> | boolean
+  universityId?: Prisma.StringNullableFilter<"Department"> | string | null
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
   programs?: Prisma.ProgramListRelationFilter
   graduates?: Prisma.GraduateListRelationFilter
   coordinators?: Prisma.UserListRelationFilter
   announcements?: Prisma.AnnouncementListRelationFilter
+  jobPostings?: Prisma.JobPostingListRelationFilter
+  events?: Prisma.AlumniEventListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  university?: Prisma.UniversityOrderByWithRelationInput
   programs?: Prisma.ProgramOrderByRelationAggregateInput
   graduates?: Prisma.GraduateOrderByRelationAggregateInput
   coordinators?: Prisma.UserOrderByRelationAggregateInput
   announcements?: Prisma.AnnouncementOrderByRelationAggregateInput
+  jobPostings?: Prisma.JobPostingOrderByRelationAggregateInput
+  events?: Prisma.AlumniEventOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -189,16 +204,21 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DepartmentWhereInput[]
   NOT?: Prisma.DepartmentWhereInput | Prisma.DepartmentWhereInput[]
   active?: Prisma.BoolFilter<"Department"> | boolean
+  universityId?: Prisma.StringNullableFilter<"Department"> | string | null
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
   programs?: Prisma.ProgramListRelationFilter
   graduates?: Prisma.GraduateListRelationFilter
   coordinators?: Prisma.UserListRelationFilter
   announcements?: Prisma.AnnouncementListRelationFilter
+  jobPostings?: Prisma.JobPostingListRelationFilter
+  events?: Prisma.AlumniEventListRelationFilter
 }, "id" | "name">
 
 export type DepartmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DepartmentCountOrderByAggregateInput
   _max?: Prisma.DepartmentMaxOrderByAggregateInput
   _min?: Prisma.DepartmentMinOrderByAggregateInput
@@ -211,52 +231,66 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Department"> | string
   name?: Prisma.StringWithAggregatesFilter<"Department"> | string
   active?: Prisma.BoolWithAggregatesFilter<"Department"> | boolean
+  universityId?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
 }
 
 export type DepartmentCreateInput = {
   id?: string
   name: string
   active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
 }
 
 export type DepartmentUpdateManyMutationInput = {
@@ -269,24 +303,28 @@ export type DepartmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DepartmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
 }
 
 export type DepartmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
 }
 
 export type DepartmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
 }
 
 export type DepartmentScalarRelationFilter = {
@@ -299,12 +337,26 @@ export type DepartmentNullableScalarRelationFilter = {
   isNot?: Prisma.DepartmentWhereInput | null
 }
 
+export type DepartmentListRelationFilter = {
+  every?: Prisma.DepartmentWhereInput
+  some?: Prisma.DepartmentWhereInput
+  none?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DepartmentCreateNestedOneWithoutProgramsInput = {
@@ -367,22 +419,102 @@ export type DepartmentUpdateOneWithoutAnnouncementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutAnnouncementsInput, Prisma.DepartmentUpdateWithoutAnnouncementsInput>, Prisma.DepartmentUncheckedUpdateWithoutAnnouncementsInput>
 }
 
+export type DepartmentCreateNestedOneWithoutJobPostingsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutJobPostingsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutJobPostingsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutJobPostingsInput
+  upsert?: Prisma.DepartmentUpsertWithoutJobPostingsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutJobPostingsInput, Prisma.DepartmentUpdateWithoutJobPostingsInput>, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutEventsInput, Prisma.DepartmentUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutEventsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutEventsInput, Prisma.DepartmentUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.DepartmentUpsertWithoutEventsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutEventsInput, Prisma.DepartmentUpdateWithoutEventsInput>, Prisma.DepartmentUncheckedUpdateWithoutEventsInput>
+}
+
+export type DepartmentCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput> | Prisma.DepartmentCreateWithoutUniversityInput[] | Prisma.DepartmentUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutUniversityInput | Prisma.DepartmentCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.DepartmentCreateManyUniversityInputEnvelope
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+}
+
+export type DepartmentUncheckedCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput> | Prisma.DepartmentCreateWithoutUniversityInput[] | Prisma.DepartmentUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutUniversityInput | Prisma.DepartmentCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.DepartmentCreateManyUniversityInputEnvelope
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+}
+
+export type DepartmentUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput> | Prisma.DepartmentCreateWithoutUniversityInput[] | Prisma.DepartmentUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutUniversityInput | Prisma.DepartmentCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.DepartmentUpsertWithWhereUniqueWithoutUniversityInput | Prisma.DepartmentUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.DepartmentCreateManyUniversityInputEnvelope
+  set?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  delete?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  update?: Prisma.DepartmentUpdateWithWhereUniqueWithoutUniversityInput | Prisma.DepartmentUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.DepartmentUpdateManyWithWhereWithoutUniversityInput | Prisma.DepartmentUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+}
+
+export type DepartmentUncheckedUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput> | Prisma.DepartmentCreateWithoutUniversityInput[] | Prisma.DepartmentUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutUniversityInput | Prisma.DepartmentCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.DepartmentUpsertWithWhereUniqueWithoutUniversityInput | Prisma.DepartmentUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.DepartmentCreateManyUniversityInputEnvelope
+  set?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  delete?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  update?: Prisma.DepartmentUpdateWithWhereUniqueWithoutUniversityInput | Prisma.DepartmentUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.DepartmentUpdateManyWithWhereWithoutUniversityInput | Prisma.DepartmentUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+}
+
 export type DepartmentCreateWithoutProgramsInput = {
   id?: string
   name: string
   active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
   graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutProgramsInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
   graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutProgramsInput = {
@@ -405,36 +537,48 @@ export type DepartmentUpdateWithoutProgramsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
   graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutProgramsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutCoordinatorsInput = {
   id?: string
   name: string
   active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutCoordinatorsInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutCoordinatorsInput = {
@@ -457,36 +601,48 @@ export type DepartmentUpdateWithoutCoordinatorsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutCoordinatorsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutGraduatesInput = {
   id?: string
   name: string
   active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutGraduatesInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutGraduatesInput = {
@@ -509,36 +665,48 @@ export type DepartmentUpdateWithoutGraduatesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutGraduatesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutAnnouncementsInput = {
   id?: string
   name: string
   active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutAnnouncementsInput = {
   id?: string
   name: string
   active?: boolean
+  universityId?: string | null
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
   coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutAnnouncementsInput = {
@@ -561,18 +729,248 @@ export type DepartmentUpdateWithoutAnnouncementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutAnnouncementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
   coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutJobPostingsInput = {
+  id?: string
+  name: string
+  active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
+  programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutJobPostingsInput = {
+  id?: string
+  name: string
+  active?: boolean
+  universityId?: string | null
+  programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutJobPostingsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+}
+
+export type DepartmentUpsertWithoutJobPostingsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutJobPostingsInput, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutJobPostingsInput, Prisma.DepartmentUncheckedCreateWithoutJobPostingsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutJobPostingsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutJobPostingsInput, Prisma.DepartmentUncheckedUpdateWithoutJobPostingsInput>
+}
+
+export type DepartmentUpdateWithoutJobPostingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
+  programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutJobPostingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  active?: boolean
+  university?: Prisma.UniversityCreateNestedOneWithoutDepartmentsInput
+  programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  active?: boolean
+  universityId?: string | null
+  programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutEventsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutEventsInput, Prisma.DepartmentUncheckedCreateWithoutEventsInput>
+}
+
+export type DepartmentUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutEventsInput, Prisma.DepartmentUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutEventsInput, Prisma.DepartmentUncheckedCreateWithoutEventsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutEventsInput, Prisma.DepartmentUncheckedUpdateWithoutEventsInput>
+}
+
+export type DepartmentUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  university?: Prisma.UniversityUpdateOneWithoutDepartmentsNestedInput
+  programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutUniversityInput = {
+  id?: string
+  name: string
+  active?: boolean
+  programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutUniversityInput = {
+  id?: string
+  name: string
+  active?: boolean
+  programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
+  graduates?: Prisma.GraduateUncheckedCreateNestedManyWithoutDepartmentInput
+  coordinators?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutDepartmentInput
+  jobPostings?: Prisma.JobPostingUncheckedCreateNestedManyWithoutDepartmentInput
+  events?: Prisma.AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutUniversityInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput>
+}
+
+export type DepartmentCreateManyUniversityInputEnvelope = {
+  data: Prisma.DepartmentCreateManyUniversityInput | Prisma.DepartmentCreateManyUniversityInput[]
+  skipDuplicates?: boolean
+}
+
+export type DepartmentUpsertWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutUniversityInput, Prisma.DepartmentUncheckedUpdateWithoutUniversityInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutUniversityInput, Prisma.DepartmentUncheckedCreateWithoutUniversityInput>
+}
+
+export type DepartmentUpdateWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutUniversityInput, Prisma.DepartmentUncheckedUpdateWithoutUniversityInput>
+}
+
+export type DepartmentUpdateManyWithWhereWithoutUniversityInput = {
+  where: Prisma.DepartmentScalarWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateManyMutationInput, Prisma.DepartmentUncheckedUpdateManyWithoutUniversityInput>
+}
+
+export type DepartmentScalarWhereInput = {
+  AND?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+  OR?: Prisma.DepartmentScalarWhereInput[]
+  NOT?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+  id?: Prisma.StringFilter<"Department"> | string
+  name?: Prisma.StringFilter<"Department"> | string
+  active?: Prisma.BoolFilter<"Department"> | boolean
+  universityId?: Prisma.StringNullableFilter<"Department"> | string | null
+}
+
+export type DepartmentCreateManyUniversityInput = {
+  id?: string
+  name: string
+  active?: boolean
+}
+
+export type DepartmentUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
+  graduates?: Prisma.GraduateUncheckedUpdateManyWithoutDepartmentNestedInput
+  coordinators?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutDepartmentNestedInput
+  jobPostings?: Prisma.JobPostingUncheckedUpdateManyWithoutDepartmentNestedInput
+  events?: Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateManyWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -585,6 +983,8 @@ export type DepartmentCountOutputType = {
   graduates: number
   coordinators: number
   announcements: number
+  jobPostings: number
+  events: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -592,6 +992,8 @@ export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   graduates?: boolean | DepartmentCountOutputTypeCountGraduatesArgs
   coordinators?: boolean | DepartmentCountOutputTypeCountCoordinatorsArgs
   announcements?: boolean | DepartmentCountOutputTypeCountAnnouncementsArgs
+  jobPostings?: boolean | DepartmentCountOutputTypeCountJobPostingsArgs
+  events?: boolean | DepartmentCountOutputTypeCountEventsArgs
 }
 
 /**
@@ -632,15 +1034,33 @@ export type DepartmentCountOutputTypeCountAnnouncementsArgs<ExtArgs extends runt
   where?: Prisma.AnnouncementWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountJobPostingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPostingWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AlumniEventWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   active?: boolean
+  universityId?: boolean
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
   programs?: boolean | Prisma.Department$programsArgs<ExtArgs>
   graduates?: boolean | Prisma.Department$graduatesArgs<ExtArgs>
   coordinators?: boolean | Prisma.Department$coordinatorsArgs<ExtArgs>
   announcements?: boolean | Prisma.Department$announcementsArgs<ExtArgs>
+  jobPostings?: boolean | Prisma.Department$jobPostingsArgs<ExtArgs>
+  events?: boolean | Prisma.Department$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -648,43 +1068,59 @@ export type DepartmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   name?: boolean
   active?: boolean
+  universityId?: boolean
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
 export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   active?: boolean
+  universityId?: boolean
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
 export type DepartmentSelectScalar = {
   id?: boolean
   name?: boolean
   active?: boolean
+  universityId?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "active", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "active" | "universityId", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
   programs?: boolean | Prisma.Department$programsArgs<ExtArgs>
   graduates?: boolean | Prisma.Department$graduatesArgs<ExtArgs>
   coordinators?: boolean | Prisma.Department$coordinatorsArgs<ExtArgs>
   announcements?: boolean | Prisma.Department$announcementsArgs<ExtArgs>
+  jobPostings?: boolean | Prisma.Department$jobPostingsArgs<ExtArgs>
+  events?: boolean | Prisma.Department$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type DepartmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
+}
+export type DepartmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.Department$universityArgs<ExtArgs>
+}
 
 export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Department"
   objects: {
+    university: Prisma.$UniversityPayload<ExtArgs> | null
     programs: Prisma.$ProgramPayload<ExtArgs>[]
     graduates: Prisma.$GraduatePayload<ExtArgs>[]
     coordinators: Prisma.$UserPayload<ExtArgs>[]
     announcements: Prisma.$AnnouncementPayload<ExtArgs>[]
+    jobPostings: Prisma.$JobPostingPayload<ExtArgs>[]
+    events: Prisma.$AlumniEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     active: boolean
+    universityId: string | null
   }, ExtArgs["result"]["department"]>
   composites: {}
 }
@@ -1079,10 +1515,13 @@ readonly fields: DepartmentFieldRefs;
  */
 export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  university<T extends Prisma.Department$universityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$universityArgs<ExtArgs>>): Prisma.Prisma__UniversityClient<runtime.Types.Result.GetResult<Prisma.$UniversityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   programs<T extends Prisma.Department$programsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$programsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   graduates<T extends Prisma.Department$graduatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$graduatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GraduatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   coordinators<T extends Prisma.Department$coordinatorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$coordinatorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   announcements<T extends Prisma.Department$announcementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$announcementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobPostings<T extends Prisma.Department$jobPostingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$jobPostingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Department$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlumniEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1115,6 +1554,7 @@ export interface DepartmentFieldRefs {
   readonly id: Prisma.FieldRef<"Department", 'String'>
   readonly name: Prisma.FieldRef<"Department", 'String'>
   readonly active: Prisma.FieldRef<"Department", 'Boolean'>
+  readonly universityId: Prisma.FieldRef<"Department", 'String'>
 }
     
 
@@ -1369,6 +1809,10 @@ export type DepartmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.DepartmentCreateManyInput | Prisma.DepartmentCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1439,6 +1883,10 @@ export type DepartmentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Departments to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1505,6 +1953,25 @@ export type DepartmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Departments to delete.
    */
   limit?: number
+}
+
+/**
+ * Department.university
+ */
+export type Department$universityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the University
+   */
+  select?: Prisma.UniversitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the University
+   */
+  omit?: Prisma.UniversityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UniversityInclude<ExtArgs> | null
+  where?: Prisma.UniversityWhereInput
 }
 
 /**
@@ -1601,6 +2068,54 @@ export type Department$announcementsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
+}
+
+/**
+ * Department.jobPostings
+ */
+export type Department$jobPostingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPosting
+   */
+  select?: Prisma.JobPostingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPosting
+   */
+  omit?: Prisma.JobPostingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingInclude<ExtArgs> | null
+  where?: Prisma.JobPostingWhereInput
+  orderBy?: Prisma.JobPostingOrderByWithRelationInput | Prisma.JobPostingOrderByWithRelationInput[]
+  cursor?: Prisma.JobPostingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPostingScalarFieldEnum | Prisma.JobPostingScalarFieldEnum[]
+}
+
+/**
+ * Department.events
+ */
+export type Department$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AlumniEvent
+   */
+  select?: Prisma.AlumniEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AlumniEvent
+   */
+  omit?: Prisma.AlumniEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlumniEventInclude<ExtArgs> | null
+  where?: Prisma.AlumniEventWhereInput
+  orderBy?: Prisma.AlumniEventOrderByWithRelationInput | Prisma.AlumniEventOrderByWithRelationInput[]
+  cursor?: Prisma.AlumniEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AlumniEventScalarFieldEnum | Prisma.AlumniEventScalarFieldEnum[]
 }
 
 /**

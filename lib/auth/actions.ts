@@ -18,6 +18,8 @@ import {
   recordLookupSchema,
   registerSubmitSchema,
 } from "./schemas";
+import { redirect } from "next/navigation";
+import { destroySession } from "./session";
 import * as service from "./service";
 
 /* Server actions always re-validate: the browser's checks are a convenience, never the protection. */
@@ -60,7 +62,7 @@ export async function verifyClaimCodeAction(
 ): Promise<ClaimCodeResult> {
   const parsed = claimCodeSchema.safeParse(input);
   return parsed.success
-    ? service.verifyClaimCode(parsed.data.claimToken, parsed.data.code)
+    ? service.verifyClaimCode()
     : fail(parsed.error);
 }
 
@@ -69,7 +71,7 @@ export async function resendClaimCodeAction(
 ): Promise<ResendResult> {
   const parsed = claimTokenSchema.safeParse(input);
   return parsed.success
-    ? service.resendClaimCode(parsed.data.claimToken)
+    ? service.resendClaimCode()
     : fail(parsed.error);
 }
 
@@ -98,4 +100,10 @@ export async function registerGraduateAction(
   return parsed.success
     ? service.registerGraduate(parsed.data)
     : fail(parsed.error);
+}
+
+/** Ends a coordinator's session on this device and returns to the coordinator sign-in page. */
+export async function coordinatorSignOutAction() {
+  await destroySession();
+  redirect("/coordinator/login");
 }

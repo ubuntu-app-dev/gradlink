@@ -416,7 +416,8 @@ export const ModelName = {
   AlumniEvent: 'AlumniEvent',
   EventRegistration: 'EventRegistration',
   NotificationPreference: 'NotificationPreference',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  University: 'University'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "department" | "program" | "user" | "graduate" | "claimAttempt" | "claimReview" | "claimDocument" | "graduateProfile" | "employmentRecord" | "survey" | "surveyAssignment" | "surveyResponse" | "announcement" | "notification" | "jobPosting" | "savedJob" | "alumniEvent" | "eventRegistration" | "notificationPreference" | "auditLog"
+    modelProps: "department" | "program" | "user" | "graduate" | "claimAttempt" | "claimReview" | "claimDocument" | "graduateProfile" | "employmentRecord" | "survey" | "surveyAssignment" | "surveyResponse" | "announcement" | "notification" | "jobPosting" | "savedJob" | "alumniEvent" | "eventRegistration" | "notificationPreference" | "auditLog" | "university"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1916,6 +1917,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    University: {
+      payload: Prisma.$UniversityPayload<ExtArgs>
+      fields: Prisma.UniversityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UniversityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UniversityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        findFirst: {
+          args: Prisma.UniversityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UniversityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        findMany: {
+          args: Prisma.UniversityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>[]
+        }
+        create: {
+          args: Prisma.UniversityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        createMany: {
+          args: Prisma.UniversityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UniversityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>[]
+        }
+        delete: {
+          args: Prisma.UniversityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        update: {
+          args: Prisma.UniversityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        deleteMany: {
+          args: Prisma.UniversityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UniversityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UniversityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>[]
+        }
+        upsert: {
+          args: Prisma.UniversityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniversityPayload>
+        }
+        aggregate: {
+          args: Prisma.UniversityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUniversity>
+        }
+        groupBy: {
+          args: Prisma.UniversityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UniversityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UniversityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UniversityCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1958,7 +2033,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const DepartmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  active: 'active'
+  active: 'active',
+  universityId: 'universityId'
 } as const
 
 export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
@@ -1983,6 +2059,7 @@ export const UserScalarFieldEnum = {
   consentedAt: 'consentedAt',
   consentVersion: 'consentVersion',
   sessionVersion: 'sessionVersion',
+  mustChangePassword: 'mustChangePassword',
   departmentId: 'departmentId',
   createdAt: 'createdAt'
 } as const
@@ -2045,6 +2122,7 @@ export const ClaimDocumentScalarFieldEnum = {
   id: 'id',
   reviewId: 'reviewId',
   storageKey: 'storageKey',
+  fileName: 'fileName',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
   scanStatus: 'scanStatus',
@@ -2142,7 +2220,16 @@ export const AnnouncementScalarFieldEnum = {
   body: 'body',
   scope: 'scope',
   departmentId: 'departmentId',
-  publishedAt: 'publishedAt'
+  universityId: 'universityId',
+  publishedAt: 'publishedAt',
+  archivedAt: 'archivedAt',
+  approvalStatus: 'approvalStatus',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
@@ -2166,8 +2253,17 @@ export const JobPostingScalarFieldEnum = {
   location: 'location',
   industry: 'industry',
   applyUrl: 'applyUrl',
+  universityId: 'universityId',
+  departmentId: 'departmentId',
+  approvalStatus: 'approvalStatus',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
   postedAt: 'postedAt',
-  active: 'active'
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
@@ -2187,7 +2283,11 @@ export const AlumniEventScalarFieldEnum = {
   title: 'title',
   startsAt: 'startsAt',
   venue: 'venue',
-  description: 'description'
+  description: 'description',
+  universityId: 'universityId',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AlumniEventScalarFieldEnum = (typeof AlumniEventScalarFieldEnum)[keyof typeof AlumniEventScalarFieldEnum]
@@ -2225,6 +2325,15 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const UniversityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  active: 'active'
+} as const
+
+export type UniversityScalarFieldEnum = (typeof UniversityScalarFieldEnum)[keyof typeof UniversityScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2499,6 +2608,20 @@ export type ListEnumAnnouncementScopeFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'ApprovalStatus'
+ */
+export type EnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApprovalStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ApprovalStatus[]'
+ */
+export type ListEnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApprovalStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2682,6 +2805,7 @@ export type GlobalOmitConfig = {
   eventRegistration?: Prisma.EventRegistrationOmit
   notificationPreference?: Prisma.NotificationPreferenceOmit
   auditLog?: Prisma.AuditLogOmit
+  university?: Prisma.UniversityOmit
 }
 
 /* Types for Logging */

@@ -70,7 +70,8 @@ export const ModelName = {
   AlumniEvent: 'AlumniEvent',
   EventRegistration: 'EventRegistration',
   NotificationPreference: 'NotificationPreference',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  University: 'University'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -92,7 +93,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const DepartmentScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  active: 'active'
+  active: 'active',
+  universityId: 'universityId'
 } as const
 
 export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
@@ -117,6 +119,7 @@ export const UserScalarFieldEnum = {
   consentedAt: 'consentedAt',
   consentVersion: 'consentVersion',
   sessionVersion: 'sessionVersion',
+  mustChangePassword: 'mustChangePassword',
   departmentId: 'departmentId',
   createdAt: 'createdAt'
 } as const
@@ -179,6 +182,7 @@ export const ClaimDocumentScalarFieldEnum = {
   id: 'id',
   reviewId: 'reviewId',
   storageKey: 'storageKey',
+  fileName: 'fileName',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
   scanStatus: 'scanStatus',
@@ -276,7 +280,16 @@ export const AnnouncementScalarFieldEnum = {
   body: 'body',
   scope: 'scope',
   departmentId: 'departmentId',
-  publishedAt: 'publishedAt'
+  universityId: 'universityId',
+  publishedAt: 'publishedAt',
+  archivedAt: 'archivedAt',
+  approvalStatus: 'approvalStatus',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
@@ -300,8 +313,17 @@ export const JobPostingScalarFieldEnum = {
   location: 'location',
   industry: 'industry',
   applyUrl: 'applyUrl',
+  universityId: 'universityId',
+  departmentId: 'departmentId',
+  approvalStatus: 'approvalStatus',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
   postedAt: 'postedAt',
-  active: 'active'
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
@@ -321,7 +343,11 @@ export const AlumniEventScalarFieldEnum = {
   title: 'title',
   startsAt: 'startsAt',
   venue: 'venue',
-  description: 'description'
+  description: 'description',
+  universityId: 'universityId',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AlumniEventScalarFieldEnum = (typeof AlumniEventScalarFieldEnum)[keyof typeof AlumniEventScalarFieldEnum]
@@ -359,6 +385,15 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const UniversityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  active: 'active'
+} as const
+
+export type UniversityScalarFieldEnum = (typeof UniversityScalarFieldEnum)[keyof typeof UniversityScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -68,6 +68,15 @@ export const ClaimAttemptOutcome = {
 export type ClaimAttemptOutcome = (typeof ClaimAttemptOutcome)[keyof typeof ClaimAttemptOutcome]
 
 
+export const ApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
 export const DocumentScanStatus = {
   PENDING: 'PENDING',
   CLEAN: 'CLEAN',

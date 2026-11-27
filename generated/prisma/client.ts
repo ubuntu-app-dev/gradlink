@@ -142,3 +142,8 @@ export type NotificationPreference = Prisma.NotificationPreferenceModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model University
+ * 
+ */
+export type University = Prisma.UniversityModel

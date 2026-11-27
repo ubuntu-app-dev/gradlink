@@ -97,3 +97,80 @@ export const requireGraduate = cache(async (): Promise<GraduateSession> => {
     email: user.email,
   };
 });
+
+/** Session for department/university coordinators. */
+export type CoordinatorSession = {
+  userId: string;
+  departmentId: string | null; // null for university coordinators
+  email: string;
+  role: "DEPARTMENT_COORDINATOR" | "UNIVERSITY_COORDINATOR";
+  /** Still on the temporary password the university coordinator issued. */
+  mustChangePassword: boolean;
+};
+
+/**
+ * The gate for every coordinator page and action.
+ * Validates the session, role, status, and session version.
+ * Redirects to /coordinator/login if invalid.
+ */
+export const requireCoordinator = cache(
+  async (): Promise<CoordinatorSession> => {
+    const payload = await readToken();
+    if (!payload?.sub) redirect("/coordinator/login");
+    const user = await prisma.user.findUnique({
+      where: { id: payload.sub },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        status: true,
+        sessionVersion: true,
+        departmentId: true,
+        mustChangePassword: true,
+      },
+    });
+    if (
+      !user ||
+      (user.role !== "DEPARTMENT_COORDINATOR" &&
+        user.role !== "UNIVERSITY_COORDINATOR") ||
+      user.status !== "ACTIVE" ||
+      user.sessionVersion !== payload.sv
+    )
+      redirect("/coordinator/login");
+    return {
+      userId: user.id,
+      departmentId: user.departmentId,
+      email: user.email,
+      role: user.role,
+      mustChangePassword: user.mustChangePassword,
+    };
+  }
+);
+
+export type DepartmentCoordinatorSession = CoordinatorSession & {
+  role: "DEPARTMENT_COORDINATOR";
+  departmentId: string;
+};
+export type UniversityCoordinatorSession = CoordinatorSession & {
+  role: "UNIVERSITY_COORDINATOR";
+};
+
+/** Department coordinators only. A university coordinator is sent to their own dashboard. */
+export const requireDepartmentCoordinator = cache(
+  async (): Promise<DepartmentCoordinatorSession> => {
+    const me = await requireCoordinator();
+    if (me.role !== "DEPARTMENT_COORDINATOR") redirect("/university");
+    // A department coordinator without a department can't act on anything: treat it as signed out.
+    if (!me.departmentId) redirect("/coordinator/login");
+    return { ...me, role: "DEPARTMENT_COORDINATOR", departmentId: me.departmentId };
+  },
+);
+
+/** University coordinators only. A department coordinator is sent to their own dashboard. */
+export const requireUniversityCoordinator = cache(
+  async (): Promise<UniversityCoordinatorSession> => {
+    const me = await requireCoordinator();
+    if (me.role !== "UNIVERSITY_COORDINATOR") redirect("/department");
+    return { ...me, role: "UNIVERSITY_COORDINATOR" };
+  },
+);

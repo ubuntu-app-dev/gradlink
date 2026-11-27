@@ -1,9 +1,35 @@
-import type { IconComponent } from "@/types/landing";
+export type NavIconKey =
+  | "dashboard"
+  | "check"
+  | "user"
+  | "briefcase"
+  | "history"
+  | "clipboard"
+  | "building"
+  | "megaphone"
+  | "calendar"
+  | "bell"
+  | "settings"
+  | "users"
+  | "file-text"
+  | "bar-chart";
 
 export type GraduateNavItem = {
   label: string;
   href: string;
-  icon: IconComponent;
+  icon: NavIconKey;
+};
+
+export type DepartmentNavItem = {
+  label: string;
+  href: string;
+  icon: NavIconKey;
+};
+
+export type UniversityNavItem = {
+  label: string;
+  href: string;
+  icon: NavIconKey;
 };
 
 /** The statuses of item 10 of the tracer questionnaire. No record at all means "unknown", which is not unemployment. */
@@ -127,6 +153,19 @@ export type GraduateActionResult =
   | { ok: false; message: string; errors?: Record<string, string> };
 
 /** Everything the demo store keeps for the one demo graduate. */
+export type DepartmentDashboardStats = {
+  pendingClaims: number;
+  activeGraduates: number;
+  submittedSurveys: number;
+  totalSurveys: number;
+  responseRate: number;
+};
+
+export type DepartmentDashboardData = {
+  stats: DepartmentDashboardStats;
+  recentAnnouncements: Announcement[];
+};
+
 export type GraduateState = {
   profile: GraduateProfile;
   history: EmploymentRecordView[];

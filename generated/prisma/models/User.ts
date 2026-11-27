@@ -44,6 +44,7 @@ export type UserMinAggregateOutputType = {
   consentedAt: Date | null
   consentVersion: string | null
   sessionVersion: number | null
+  mustChangePassword: boolean | null
   departmentId: string | null
   createdAt: Date | null
 }
@@ -58,6 +59,7 @@ export type UserMaxAggregateOutputType = {
   consentedAt: Date | null
   consentVersion: string | null
   sessionVersion: number | null
+  mustChangePassword: boolean | null
   departmentId: string | null
   createdAt: Date | null
 }
@@ -72,6 +74,7 @@ export type UserCountAggregateOutputType = {
   consentedAt: number
   consentVersion: number
   sessionVersion: number
+  mustChangePassword: number
   departmentId: number
   createdAt: number
   _all: number
@@ -96,6 +99,7 @@ export type UserMinAggregateInputType = {
   consentedAt?: true
   consentVersion?: true
   sessionVersion?: true
+  mustChangePassword?: true
   departmentId?: true
   createdAt?: true
 }
@@ -110,6 +114,7 @@ export type UserMaxAggregateInputType = {
   consentedAt?: true
   consentVersion?: true
   sessionVersion?: true
+  mustChangePassword?: true
   departmentId?: true
   createdAt?: true
 }
@@ -124,6 +129,7 @@ export type UserCountAggregateInputType = {
   consentedAt?: true
   consentVersion?: true
   sessionVersion?: true
+  mustChangePassword?: true
   departmentId?: true
   createdAt?: true
   _all?: true
@@ -225,6 +231,7 @@ export type UserGroupByOutputType = {
   consentedAt: Date | null
   consentVersion: string | null
   sessionVersion: number
+  mustChangePassword: boolean
   departmentId: string | null
   createdAt: Date
   _count: UserCountAggregateOutputType | null
@@ -262,6 +269,7 @@ export type UserWhereInput = {
   consentedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   sessionVersion?: Prisma.IntFilter<"User"> | number
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   departmentId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
@@ -271,6 +279,10 @@ export type UserWhereInput = {
   reviewsDecided?: Prisma.ClaimReviewListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
+  announcementsCreated?: Prisma.AnnouncementListRelationFilter
+  announcementsReviewed?: Prisma.AnnouncementListRelationFilter
+  jobsCreated?: Prisma.JobPostingListRelationFilter
+  jobsReviewed?: Prisma.JobPostingListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -283,6 +295,7 @@ export type UserOrderByWithRelationInput = {
   consentedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   department?: Prisma.DepartmentOrderByWithRelationInput
@@ -292,6 +305,10 @@ export type UserOrderByWithRelationInput = {
   reviewsDecided?: Prisma.ClaimReviewOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   notificationPreference?: Prisma.NotificationPreferenceOrderByWithRelationInput
+  announcementsCreated?: Prisma.AnnouncementOrderByRelationAggregateInput
+  announcementsReviewed?: Prisma.AnnouncementOrderByRelationAggregateInput
+  jobsCreated?: Prisma.JobPostingOrderByRelationAggregateInput
+  jobsReviewed?: Prisma.JobPostingOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -307,6 +324,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   consentedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   sessionVersion?: Prisma.IntFilter<"User"> | number
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   departmentId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
@@ -316,6 +334,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviewsDecided?: Prisma.ClaimReviewListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
+  announcementsCreated?: Prisma.AnnouncementListRelationFilter
+  announcementsReviewed?: Prisma.AnnouncementListRelationFilter
+  jobsCreated?: Prisma.JobPostingListRelationFilter
+  jobsReviewed?: Prisma.JobPostingListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -328,6 +350,7 @@ export type UserOrderByWithAggregationInput = {
   consentedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -350,6 +373,7 @@ export type UserScalarWhereWithAggregatesInput = {
   consentedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   consentVersion?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   sessionVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
+  mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   departmentId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -364,6 +388,7 @@ export type UserCreateInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -372,6 +397,10 @@ export type UserCreateInput = {
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -384,6 +413,7 @@ export type UserUncheckedCreateInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -392,6 +422,10 @@ export type UserUncheckedCreateInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUpdateInput = {
@@ -404,6 +438,7 @@ export type UserUpdateInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -412,6 +447,10 @@ export type UserUpdateInput = {
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -424,6 +463,7 @@ export type UserUncheckedUpdateInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -432,6 +472,10 @@ export type UserUncheckedUpdateInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -444,6 +488,7 @@ export type UserCreateManyInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
 }
@@ -458,6 +503,7 @@ export type UserUpdateManyMutationInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -471,6 +517,7 @@ export type UserUncheckedUpdateManyInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -495,6 +542,7 @@ export type UserCountOrderByAggregateInput = {
   consentedAt?: Prisma.SortOrder
   consentVersion?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -513,6 +561,7 @@ export type UserMaxOrderByAggregateInput = {
   consentedAt?: Prisma.SortOrder
   consentVersion?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -527,6 +576,7 @@ export type UserMinOrderByAggregateInput = {
   consentedAt?: Prisma.SortOrder
   consentVersion?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -597,10 +647,6 @@ export type EnumAccountStatusFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -677,6 +723,38 @@ export type UserUpdateOneWithoutReviewsDecidedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsDecidedInput, Prisma.UserUpdateWithoutReviewsDecidedInput>, Prisma.UserUncheckedUpdateWithoutReviewsDecidedInput>
 }
 
+export type UserCreateNestedOneWithoutAnnouncementsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAnnouncementsReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAnnouncementsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutAnnouncementsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAnnouncementsCreatedInput, Prisma.UserUpdateWithoutAnnouncementsCreatedInput>, Prisma.UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
+}
+
+export type UserUpdateOneWithoutAnnouncementsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsReviewedInput
+  upsert?: Prisma.UserUpsertWithoutAnnouncementsReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAnnouncementsReviewedInput, Prisma.UserUpdateWithoutAnnouncementsReviewedInput>, Prisma.UserUncheckedUpdateWithoutAnnouncementsReviewedInput>
+}
+
 export type UserCreateNestedOneWithoutNotificationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
@@ -689,6 +767,38 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutNotificationsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutJobsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobsCreatedInput, Prisma.UserUncheckedCreateWithoutJobsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutJobsReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobsReviewedInput, Prisma.UserUncheckedCreateWithoutJobsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobsReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutJobsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobsCreatedInput, Prisma.UserUncheckedCreateWithoutJobsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutJobsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJobsCreatedInput, Prisma.UserUpdateWithoutJobsCreatedInput>, Prisma.UserUncheckedUpdateWithoutJobsCreatedInput>
+}
+
+export type UserUpdateOneWithoutJobsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobsReviewedInput, Prisma.UserUncheckedCreateWithoutJobsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobsReviewedInput
+  upsert?: Prisma.UserUpsertWithoutJobsReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJobsReviewedInput, Prisma.UserUpdateWithoutJobsReviewedInput>, Prisma.UserUncheckedUpdateWithoutJobsReviewedInput>
 }
 
 export type UserCreateNestedOneWithoutNotificationPreferenceInput = {
@@ -715,6 +825,7 @@ export type UserCreateWithoutDepartmentInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
   verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
@@ -722,6 +833,10 @@ export type UserCreateWithoutDepartmentInput = {
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentInput = {
@@ -734,6 +849,7 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
   verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
@@ -741,6 +857,10 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentInput = {
@@ -782,6 +902,7 @@ export type UserScalarWhereInput = {
   consentedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   sessionVersion?: Prisma.IntFilter<"User"> | number
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   departmentId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
@@ -796,6 +917,7 @@ export type UserCreateWithoutVerifiedClaimsInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -803,6 +925,10 @@ export type UserCreateWithoutVerifiedClaimsInput = {
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedClaimsInput = {
@@ -815,6 +941,7 @@ export type UserUncheckedCreateWithoutVerifiedClaimsInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -822,6 +949,10 @@ export type UserUncheckedCreateWithoutVerifiedClaimsInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedClaimsInput = {
@@ -839,6 +970,7 @@ export type UserCreateWithoutGraduateInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
@@ -846,6 +978,10 @@ export type UserCreateWithoutGraduateInput = {
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutGraduateInput = {
@@ -858,6 +994,7 @@ export type UserUncheckedCreateWithoutGraduateInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
@@ -865,6 +1002,10 @@ export type UserUncheckedCreateWithoutGraduateInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutGraduateInput = {
@@ -893,6 +1034,7 @@ export type UserUpdateWithoutVerifiedClaimsInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -900,6 +1042,10 @@ export type UserUpdateWithoutVerifiedClaimsInput = {
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedClaimsInput = {
@@ -912,6 +1058,7 @@ export type UserUncheckedUpdateWithoutVerifiedClaimsInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -919,6 +1066,10 @@ export type UserUncheckedUpdateWithoutVerifiedClaimsInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutGraduateInput = {
@@ -942,6 +1093,7 @@ export type UserUpdateWithoutGraduateInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
@@ -949,6 +1101,10 @@ export type UserUpdateWithoutGraduateInput = {
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGraduateInput = {
@@ -961,6 +1117,7 @@ export type UserUncheckedUpdateWithoutGraduateInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
@@ -968,6 +1125,10 @@ export type UserUncheckedUpdateWithoutGraduateInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutReviewsRequestedInput = {
@@ -980,6 +1141,7 @@ export type UserCreateWithoutReviewsRequestedInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -987,6 +1149,10 @@ export type UserCreateWithoutReviewsRequestedInput = {
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewsRequestedInput = {
@@ -999,6 +1165,7 @@ export type UserUncheckedCreateWithoutReviewsRequestedInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -1006,6 +1173,10 @@ export type UserUncheckedCreateWithoutReviewsRequestedInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewsRequestedInput = {
@@ -1023,6 +1194,7 @@ export type UserCreateWithoutReviewsDecidedInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -1030,6 +1202,10 @@ export type UserCreateWithoutReviewsDecidedInput = {
   reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewsDecidedInput = {
@@ -1042,6 +1218,7 @@ export type UserUncheckedCreateWithoutReviewsDecidedInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -1049,6 +1226,10 @@ export type UserUncheckedCreateWithoutReviewsDecidedInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewsDecidedInput = {
@@ -1077,6 +1258,7 @@ export type UserUpdateWithoutReviewsRequestedInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -1084,6 +1266,10 @@ export type UserUpdateWithoutReviewsRequestedInput = {
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsRequestedInput = {
@@ -1096,6 +1282,7 @@ export type UserUncheckedUpdateWithoutReviewsRequestedInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -1103,6 +1290,10 @@ export type UserUncheckedUpdateWithoutReviewsRequestedInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutReviewsDecidedInput = {
@@ -1126,6 +1317,7 @@ export type UserUpdateWithoutReviewsDecidedInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -1133,6 +1325,10 @@ export type UserUpdateWithoutReviewsDecidedInput = {
   reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsDecidedInput = {
@@ -1145,6 +1341,7 @@ export type UserUncheckedUpdateWithoutReviewsDecidedInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -1152,6 +1349,234 @@ export type UserUncheckedUpdateWithoutReviewsDecidedInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutAnnouncementsCreatedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
+  graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutAnnouncementsCreatedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  departmentId?: string | null
+  createdAt?: Date | string
+  graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutAnnouncementsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+}
+
+export type UserCreateWithoutAnnouncementsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
+  graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutAnnouncementsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  departmentId?: string | null
+  createdAt?: Date | string
+  graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutAnnouncementsReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsReviewedInput>
+}
+
+export type UserUpsertWithoutAnnouncementsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAnnouncementsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsCreatedInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsCreatedInput>
+}
+
+export type UserUpdateWithoutAnnouncementsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
+  graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAnnouncementsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutAnnouncementsReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedCreateWithoutAnnouncementsReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAnnouncementsReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsReviewedInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsReviewedInput>
+}
+
+export type UserUpdateWithoutAnnouncementsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
+  graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAnnouncementsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1164,6 +1589,7 @@ export type UserCreateWithoutNotificationsInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -1171,6 +1597,10 @@ export type UserCreateWithoutNotificationsInput = {
   reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1183,6 +1613,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -1190,6 +1621,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1218,6 +1653,7 @@ export type UserUpdateWithoutNotificationsInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -1225,6 +1661,10 @@ export type UserUpdateWithoutNotificationsInput = {
   reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1237,6 +1677,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -1244,6 +1685,234 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutJobsCreatedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
+  graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutJobsCreatedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  departmentId?: string | null
+  createdAt?: Date | string
+  graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutJobsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobsCreatedInput, Prisma.UserUncheckedCreateWithoutJobsCreatedInput>
+}
+
+export type UserCreateWithoutJobsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
+  graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutJobsReviewedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  status: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  consentedAt?: Date | string | null
+  consentVersion?: string | null
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  departmentId?: string | null
+  createdAt?: Date | string
+  graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
+  verifiedClaims?: Prisma.GraduateUncheckedCreateNestedManyWithoutClaimVerifiedByInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutJobsReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobsReviewedInput, Prisma.UserUncheckedCreateWithoutJobsReviewedInput>
+}
+
+export type UserUpsertWithoutJobsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJobsCreatedInput, Prisma.UserUncheckedUpdateWithoutJobsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobsCreatedInput, Prisma.UserUncheckedCreateWithoutJobsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJobsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJobsCreatedInput, Prisma.UserUncheckedUpdateWithoutJobsCreatedInput>
+}
+
+export type UserUpdateWithoutJobsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
+  graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJobsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutJobsReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJobsReviewedInput, Prisma.UserUncheckedUpdateWithoutJobsReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobsReviewedInput, Prisma.UserUncheckedCreateWithoutJobsReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJobsReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJobsReviewedInput, Prisma.UserUncheckedUpdateWithoutJobsReviewedInput>
+}
+
+export type UserUpdateWithoutJobsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
+  graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJobsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
+  verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
+  reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutNotificationPreferenceInput = {
@@ -1256,6 +1925,7 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
   department?: Prisma.DepartmentCreateNestedOneWithoutCoordinatorsInput
   graduate?: Prisma.GraduateCreateNestedOneWithoutUserInput
@@ -1263,6 +1933,10 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   reviewsRequested?: Prisma.ClaimReviewCreateNestedManyWithoutRequesterInput
   reviewsDecided?: Prisma.ClaimReviewCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -1275,6 +1949,7 @@ export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   departmentId?: string | null
   createdAt?: Date | string
   graduate?: Prisma.GraduateUncheckedCreateNestedOneWithoutUserInput
@@ -1282,6 +1957,10 @@ export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutRequesterInput
   reviewsDecided?: Prisma.ClaimReviewUncheckedCreateNestedManyWithoutDecidedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutReviewedByInput
+  jobsCreated?: Prisma.JobPostingUncheckedCreateNestedManyWithoutCreatedByInput
+  jobsReviewed?: Prisma.JobPostingUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -1310,6 +1989,7 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneWithoutCoordinatorsNestedInput
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
@@ -1317,6 +1997,10 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   reviewsRequested?: Prisma.ClaimReviewUpdateManyWithoutRequesterNestedInput
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -1329,6 +2013,7 @@ export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
@@ -1336,6 +2021,10 @@ export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   reviewsRequested?: Prisma.ClaimReviewUncheckedUpdateManyWithoutRequesterNestedInput
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateManyDepartmentInput = {
@@ -1348,6 +2037,7 @@ export type UserCreateManyDepartmentInput = {
   consentedAt?: Date | string | null
   consentVersion?: string | null
   sessionVersion?: number
+  mustChangePassword?: boolean
   createdAt?: Date | string
 }
 
@@ -1361,6 +2051,7 @@ export type UserUpdateWithoutDepartmentInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUpdateOneWithoutUserNestedInput
   verifiedClaims?: Prisma.GraduateUpdateManyWithoutClaimVerifiedByNestedInput
@@ -1368,6 +2059,10 @@ export type UserUpdateWithoutDepartmentInput = {
   reviewsDecided?: Prisma.ClaimReviewUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentInput = {
@@ -1380,6 +2075,7 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   graduate?: Prisma.GraduateUncheckedUpdateOneWithoutUserNestedInput
   verifiedClaims?: Prisma.GraduateUncheckedUpdateManyWithoutClaimVerifiedByNestedInput
@@ -1387,6 +2083,10 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   reviewsDecided?: Prisma.ClaimReviewUncheckedUpdateManyWithoutDecidedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsReviewed?: Prisma.AnnouncementUncheckedUpdateManyWithoutReviewedByNestedInput
+  jobsCreated?: Prisma.JobPostingUncheckedUpdateManyWithoutCreatedByNestedInput
+  jobsReviewed?: Prisma.JobPostingUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutDepartmentInput = {
@@ -1399,6 +2099,7 @@ export type UserUncheckedUpdateManyWithoutDepartmentInput = {
   consentedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1412,6 +2113,10 @@ export type UserCountOutputType = {
   reviewsRequested: number
   reviewsDecided: number
   notifications: number
+  announcementsCreated: number
+  announcementsReviewed: number
+  jobsCreated: number
+  jobsReviewed: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1419,6 +2124,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviewsRequested?: boolean | UserCountOutputTypeCountReviewsRequestedArgs
   reviewsDecided?: boolean | UserCountOutputTypeCountReviewsDecidedArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  announcementsCreated?: boolean | UserCountOutputTypeCountAnnouncementsCreatedArgs
+  announcementsReviewed?: boolean | UserCountOutputTypeCountAnnouncementsReviewedArgs
+  jobsCreated?: boolean | UserCountOutputTypeCountJobsCreatedArgs
+  jobsReviewed?: boolean | UserCountOutputTypeCountJobsReviewedArgs
 }
 
 /**
@@ -1459,6 +2168,34 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAnnouncementsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnouncementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAnnouncementsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnouncementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJobsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPostingWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJobsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPostingWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1470,6 +2207,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   consentedAt?: boolean
   consentVersion?: boolean
   sessionVersion?: boolean
+  mustChangePassword?: boolean
   departmentId?: boolean
   createdAt?: boolean
   department?: boolean | Prisma.User$departmentArgs<ExtArgs>
@@ -1479,6 +2217,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviewsDecided?: boolean | Prisma.User$reviewsDecidedArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
+  announcementsCreated?: boolean | Prisma.User$announcementsCreatedArgs<ExtArgs>
+  announcementsReviewed?: boolean | Prisma.User$announcementsReviewedArgs<ExtArgs>
+  jobsCreated?: boolean | Prisma.User$jobsCreatedArgs<ExtArgs>
+  jobsReviewed?: boolean | Prisma.User$jobsReviewedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1492,6 +2234,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   consentedAt?: boolean
   consentVersion?: boolean
   sessionVersion?: boolean
+  mustChangePassword?: boolean
   departmentId?: boolean
   createdAt?: boolean
   department?: boolean | Prisma.User$departmentArgs<ExtArgs>
@@ -1507,6 +2250,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   consentedAt?: boolean
   consentVersion?: boolean
   sessionVersion?: boolean
+  mustChangePassword?: boolean
   departmentId?: boolean
   createdAt?: boolean
   department?: boolean | Prisma.User$departmentArgs<ExtArgs>
@@ -1522,11 +2266,12 @@ export type UserSelectScalar = {
   consentedAt?: boolean
   consentVersion?: boolean
   sessionVersion?: boolean
+  mustChangePassword?: boolean
   departmentId?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "role" | "status" | "emailVerifiedAt" | "consentedAt" | "consentVersion" | "sessionVersion" | "departmentId" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "role" | "status" | "emailVerifiedAt" | "consentedAt" | "consentVersion" | "sessionVersion" | "mustChangePassword" | "departmentId" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.User$departmentArgs<ExtArgs>
   graduate?: boolean | Prisma.User$graduateArgs<ExtArgs>
@@ -1535,6 +2280,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviewsDecided?: boolean | Prisma.User$reviewsDecidedArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
+  announcementsCreated?: boolean | Prisma.User$announcementsCreatedArgs<ExtArgs>
+  announcementsReviewed?: boolean | Prisma.User$announcementsReviewedArgs<ExtArgs>
+  jobsCreated?: boolean | Prisma.User$jobsCreatedArgs<ExtArgs>
+  jobsReviewed?: boolean | Prisma.User$jobsReviewedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1554,6 +2303,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviewsDecided: Prisma.$ClaimReviewPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
+    announcementsCreated: Prisma.$AnnouncementPayload<ExtArgs>[]
+    announcementsReviewed: Prisma.$AnnouncementPayload<ExtArgs>[]
+    jobsCreated: Prisma.$JobPostingPayload<ExtArgs>[]
+    jobsReviewed: Prisma.$JobPostingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1565,6 +2318,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     consentedAt: Date | null
     consentVersion: string | null
     sessionVersion: number
+    mustChangePassword: boolean
     departmentId: string | null
     createdAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1968,6 +2722,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviewsDecided<T extends Prisma.User$reviewsDecidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsDecidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationPreference<T extends Prisma.User$notificationPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationPreferenceArgs<ExtArgs>>): Prisma.Prisma__NotificationPreferenceClient<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  announcementsCreated<T extends Prisma.User$announcementsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$announcementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  announcementsReviewed<T extends Prisma.User$announcementsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$announcementsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobsCreated<T extends Prisma.User$jobsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobsReviewed<T extends Prisma.User$jobsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPostingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2006,6 +2764,7 @@ export interface UserFieldRefs {
   readonly consentedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly consentVersion: Prisma.FieldRef<"User", 'String'>
   readonly sessionVersion: Prisma.FieldRef<"User", 'Int'>
+  readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
   readonly departmentId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -2559,6 +3318,102 @@ export type User$notificationPreferenceArgs<ExtArgs extends runtime.Types.Extens
    */
   include?: Prisma.NotificationPreferenceInclude<ExtArgs> | null
   where?: Prisma.NotificationPreferenceWhereInput
+}
+
+/**
+ * User.announcementsCreated
+ */
+export type User$announcementsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Announcement
+   */
+  select?: Prisma.AnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Announcement
+   */
+  omit?: Prisma.AnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnouncementInclude<ExtArgs> | null
+  where?: Prisma.AnnouncementWhereInput
+  orderBy?: Prisma.AnnouncementOrderByWithRelationInput | Prisma.AnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.AnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
+}
+
+/**
+ * User.announcementsReviewed
+ */
+export type User$announcementsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Announcement
+   */
+  select?: Prisma.AnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Announcement
+   */
+  omit?: Prisma.AnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnouncementInclude<ExtArgs> | null
+  where?: Prisma.AnnouncementWhereInput
+  orderBy?: Prisma.AnnouncementOrderByWithRelationInput | Prisma.AnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.AnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
+}
+
+/**
+ * User.jobsCreated
+ */
+export type User$jobsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPosting
+   */
+  select?: Prisma.JobPostingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPosting
+   */
+  omit?: Prisma.JobPostingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingInclude<ExtArgs> | null
+  where?: Prisma.JobPostingWhereInput
+  orderBy?: Prisma.JobPostingOrderByWithRelationInput | Prisma.JobPostingOrderByWithRelationInput[]
+  cursor?: Prisma.JobPostingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPostingScalarFieldEnum | Prisma.JobPostingScalarFieldEnum[]
+}
+
+/**
+ * User.jobsReviewed
+ */
+export type User$jobsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPosting
+   */
+  select?: Prisma.JobPostingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPosting
+   */
+  omit?: Prisma.JobPostingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPostingInclude<ExtArgs> | null
+  where?: Prisma.JobPostingWhereInput
+  orderBy?: Prisma.JobPostingOrderByWithRelationInput | Prisma.JobPostingOrderByWithRelationInput[]
+  cursor?: Prisma.JobPostingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPostingScalarFieldEnum | Prisma.JobPostingScalarFieldEnum[]
 }
 
 /**

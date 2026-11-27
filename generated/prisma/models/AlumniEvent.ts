@@ -30,6 +30,10 @@ export type AlumniEventMinAggregateOutputType = {
   startsAt: Date | null
   venue: string | null
   description: string | null
+  universityId: string | null
+  departmentId: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AlumniEventMaxAggregateOutputType = {
@@ -38,6 +42,10 @@ export type AlumniEventMaxAggregateOutputType = {
   startsAt: Date | null
   venue: string | null
   description: string | null
+  universityId: string | null
+  departmentId: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AlumniEventCountAggregateOutputType = {
@@ -46,6 +54,10 @@ export type AlumniEventCountAggregateOutputType = {
   startsAt: number
   venue: number
   description: number
+  universityId: number
+  departmentId: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -56,6 +68,10 @@ export type AlumniEventMinAggregateInputType = {
   startsAt?: true
   venue?: true
   description?: true
+  universityId?: true
+  departmentId?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AlumniEventMaxAggregateInputType = {
@@ -64,6 +80,10 @@ export type AlumniEventMaxAggregateInputType = {
   startsAt?: true
   venue?: true
   description?: true
+  universityId?: true
+  departmentId?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AlumniEventCountAggregateInputType = {
@@ -72,6 +92,10 @@ export type AlumniEventCountAggregateInputType = {
   startsAt?: true
   venue?: true
   description?: true
+  universityId?: true
+  departmentId?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -153,6 +177,10 @@ export type AlumniEventGroupByOutputType = {
   startsAt: Date
   venue: string
   description: string
+  universityId: string | null
+  departmentId: string | null
+  createdAt: Date
+  updatedAt: Date
   _count: AlumniEventCountAggregateOutputType | null
   _min: AlumniEventMinAggregateOutputType | null
   _max: AlumniEventMaxAggregateOutputType | null
@@ -182,6 +210,12 @@ export type AlumniEventWhereInput = {
   startsAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
   venue?: Prisma.StringFilter<"AlumniEvent"> | string
   description?: Prisma.StringFilter<"AlumniEvent"> | string
+  universityId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   registrations?: Prisma.EventRegistrationListRelationFilter
 }
 
@@ -191,6 +225,12 @@ export type AlumniEventOrderByWithRelationInput = {
   startsAt?: Prisma.SortOrder
   venue?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  university?: Prisma.UniversityOrderByWithRelationInput
+  department?: Prisma.DepartmentOrderByWithRelationInput
   registrations?: Prisma.EventRegistrationOrderByRelationAggregateInput
 }
 
@@ -203,6 +243,12 @@ export type AlumniEventWhereUniqueInput = Prisma.AtLeast<{
   startsAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
   venue?: Prisma.StringFilter<"AlumniEvent"> | string
   description?: Prisma.StringFilter<"AlumniEvent"> | string
+  universityId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  university?: Prisma.XOR<Prisma.UniversityNullableScalarRelationFilter, Prisma.UniversityWhereInput> | null
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   registrations?: Prisma.EventRegistrationListRelationFilter
 }, "id">
 
@@ -212,6 +258,10 @@ export type AlumniEventOrderByWithAggregationInput = {
   startsAt?: Prisma.SortOrder
   venue?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  universityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.AlumniEventCountOrderByAggregateInput
   _max?: Prisma.AlumniEventMaxOrderByAggregateInput
   _min?: Prisma.AlumniEventMinOrderByAggregateInput
@@ -226,6 +276,10 @@ export type AlumniEventScalarWhereWithAggregatesInput = {
   startsAt?: Prisma.DateTimeWithAggregatesFilter<"AlumniEvent"> | Date | string
   venue?: Prisma.StringWithAggregatesFilter<"AlumniEvent"> | string
   description?: Prisma.StringWithAggregatesFilter<"AlumniEvent"> | string
+  universityId?: Prisma.StringNullableWithAggregatesFilter<"AlumniEvent"> | string | null
+  departmentId?: Prisma.StringNullableWithAggregatesFilter<"AlumniEvent"> | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"AlumniEvent"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AlumniEvent"> | Date | string
 }
 
 export type AlumniEventCreateInput = {
@@ -234,6 +288,10 @@ export type AlumniEventCreateInput = {
   startsAt: Date | string
   venue: string
   description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutEventsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutEventsInput
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
 }
 
@@ -243,6 +301,10 @@ export type AlumniEventUncheckedCreateInput = {
   startsAt: Date | string
   venue: string
   description: string
+  universityId?: string | null
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
 }
 
@@ -252,6 +314,10 @@ export type AlumniEventUpdateInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutEventsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutEventsNestedInput
   registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
 }
 
@@ -261,6 +327,10 @@ export type AlumniEventUncheckedUpdateInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
 }
 
@@ -270,6 +340,10 @@ export type AlumniEventCreateManyInput = {
   startsAt: Date | string
   venue: string
   description: string
+  universityId?: string | null
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AlumniEventUpdateManyMutationInput = {
@@ -278,6 +352,8 @@ export type AlumniEventUpdateManyMutationInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AlumniEventUncheckedUpdateManyInput = {
@@ -286,6 +362,20 @@ export type AlumniEventUncheckedUpdateManyInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AlumniEventListRelationFilter = {
+  every?: Prisma.AlumniEventWhereInput
+  some?: Prisma.AlumniEventWhereInput
+  none?: Prisma.AlumniEventWhereInput
+}
+
+export type AlumniEventOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type AlumniEventCountOrderByAggregateInput = {
@@ -294,6 +384,10 @@ export type AlumniEventCountOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   venue?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AlumniEventMaxOrderByAggregateInput = {
@@ -302,6 +396,10 @@ export type AlumniEventMaxOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   venue?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AlumniEventMinOrderByAggregateInput = {
@@ -310,11 +408,57 @@ export type AlumniEventMinOrderByAggregateInput = {
   startsAt?: Prisma.SortOrder
   venue?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  universityId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AlumniEventScalarRelationFilter = {
   is?: Prisma.AlumniEventWhereInput
   isNot?: Prisma.AlumniEventWhereInput
+}
+
+export type AlumniEventCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput> | Prisma.AlumniEventCreateWithoutDepartmentInput[] | Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput | Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.AlumniEventCreateManyDepartmentInputEnvelope
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+}
+
+export type AlumniEventUncheckedCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput> | Prisma.AlumniEventCreateWithoutDepartmentInput[] | Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput | Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.AlumniEventCreateManyDepartmentInputEnvelope
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+}
+
+export type AlumniEventUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput> | Prisma.AlumniEventCreateWithoutDepartmentInput[] | Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput | Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.AlumniEventUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.AlumniEventUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.AlumniEventCreateManyDepartmentInputEnvelope
+  set?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  disconnect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  delete?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  update?: Prisma.AlumniEventUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.AlumniEventUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.AlumniEventUpdateManyWithWhereWithoutDepartmentInput | Prisma.AlumniEventUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
+}
+
+export type AlumniEventUncheckedUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput> | Prisma.AlumniEventCreateWithoutDepartmentInput[] | Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput | Prisma.AlumniEventCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.AlumniEventUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.AlumniEventUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.AlumniEventCreateManyDepartmentInputEnvelope
+  set?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  disconnect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  delete?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  update?: Prisma.AlumniEventUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.AlumniEventUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.AlumniEventUpdateManyWithWhereWithoutDepartmentInput | Prisma.AlumniEventUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
 }
 
 export type AlumniEventCreateNestedOneWithoutRegistrationsInput = {
@@ -331,12 +475,123 @@ export type AlumniEventUpdateOneRequiredWithoutRegistrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AlumniEventUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.AlumniEventUpdateWithoutRegistrationsInput>, Prisma.AlumniEventUncheckedUpdateWithoutRegistrationsInput>
 }
 
+export type AlumniEventCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput> | Prisma.AlumniEventCreateWithoutUniversityInput[] | Prisma.AlumniEventUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutUniversityInput | Prisma.AlumniEventCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.AlumniEventCreateManyUniversityInputEnvelope
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+}
+
+export type AlumniEventUncheckedCreateNestedManyWithoutUniversityInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput> | Prisma.AlumniEventCreateWithoutUniversityInput[] | Prisma.AlumniEventUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutUniversityInput | Prisma.AlumniEventCreateOrConnectWithoutUniversityInput[]
+  createMany?: Prisma.AlumniEventCreateManyUniversityInputEnvelope
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+}
+
+export type AlumniEventUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput> | Prisma.AlumniEventCreateWithoutUniversityInput[] | Prisma.AlumniEventUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutUniversityInput | Prisma.AlumniEventCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.AlumniEventUpsertWithWhereUniqueWithoutUniversityInput | Prisma.AlumniEventUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.AlumniEventCreateManyUniversityInputEnvelope
+  set?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  disconnect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  delete?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  update?: Prisma.AlumniEventUpdateWithWhereUniqueWithoutUniversityInput | Prisma.AlumniEventUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.AlumniEventUpdateManyWithWhereWithoutUniversityInput | Prisma.AlumniEventUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
+}
+
+export type AlumniEventUncheckedUpdateManyWithoutUniversityNestedInput = {
+  create?: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput> | Prisma.AlumniEventCreateWithoutUniversityInput[] | Prisma.AlumniEventUncheckedCreateWithoutUniversityInput[]
+  connectOrCreate?: Prisma.AlumniEventCreateOrConnectWithoutUniversityInput | Prisma.AlumniEventCreateOrConnectWithoutUniversityInput[]
+  upsert?: Prisma.AlumniEventUpsertWithWhereUniqueWithoutUniversityInput | Prisma.AlumniEventUpsertWithWhereUniqueWithoutUniversityInput[]
+  createMany?: Prisma.AlumniEventCreateManyUniversityInputEnvelope
+  set?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  disconnect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  delete?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  connect?: Prisma.AlumniEventWhereUniqueInput | Prisma.AlumniEventWhereUniqueInput[]
+  update?: Prisma.AlumniEventUpdateWithWhereUniqueWithoutUniversityInput | Prisma.AlumniEventUpdateWithWhereUniqueWithoutUniversityInput[]
+  updateMany?: Prisma.AlumniEventUpdateManyWithWhereWithoutUniversityInput | Prisma.AlumniEventUpdateManyWithWhereWithoutUniversityInput[]
+  deleteMany?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
+}
+
+export type AlumniEventCreateWithoutDepartmentInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutEventsInput
+  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
+}
+
+export type AlumniEventUncheckedCreateWithoutDepartmentInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  universityId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
+}
+
+export type AlumniEventCreateOrConnectWithoutDepartmentInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  create: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput>
+}
+
+export type AlumniEventCreateManyDepartmentInputEnvelope = {
+  data: Prisma.AlumniEventCreateManyDepartmentInput | Prisma.AlumniEventCreateManyDepartmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type AlumniEventUpsertWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  update: Prisma.XOR<Prisma.AlumniEventUpdateWithoutDepartmentInput, Prisma.AlumniEventUncheckedUpdateWithoutDepartmentInput>
+  create: Prisma.XOR<Prisma.AlumniEventCreateWithoutDepartmentInput, Prisma.AlumniEventUncheckedCreateWithoutDepartmentInput>
+}
+
+export type AlumniEventUpdateWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  data: Prisma.XOR<Prisma.AlumniEventUpdateWithoutDepartmentInput, Prisma.AlumniEventUncheckedUpdateWithoutDepartmentInput>
+}
+
+export type AlumniEventUpdateManyWithWhereWithoutDepartmentInput = {
+  where: Prisma.AlumniEventScalarWhereInput
+  data: Prisma.XOR<Prisma.AlumniEventUpdateManyMutationInput, Prisma.AlumniEventUncheckedUpdateManyWithoutDepartmentInput>
+}
+
+export type AlumniEventScalarWhereInput = {
+  AND?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
+  OR?: Prisma.AlumniEventScalarWhereInput[]
+  NOT?: Prisma.AlumniEventScalarWhereInput | Prisma.AlumniEventScalarWhereInput[]
+  id?: Prisma.StringFilter<"AlumniEvent"> | string
+  title?: Prisma.StringFilter<"AlumniEvent"> | string
+  startsAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  venue?: Prisma.StringFilter<"AlumniEvent"> | string
+  description?: Prisma.StringFilter<"AlumniEvent"> | string
+  universityId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  departmentId?: Prisma.StringNullableFilter<"AlumniEvent"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AlumniEvent"> | Date | string
+}
+
 export type AlumniEventCreateWithoutRegistrationsInput = {
   id?: string
   title: string
   startsAt: Date | string
   venue: string
   description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  university?: Prisma.UniversityCreateNestedOneWithoutEventsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutEventsInput
 }
 
 export type AlumniEventUncheckedCreateWithoutRegistrationsInput = {
@@ -345,6 +600,10 @@ export type AlumniEventUncheckedCreateWithoutRegistrationsInput = {
   startsAt: Date | string
   venue: string
   description: string
+  universityId?: string | null
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AlumniEventCreateOrConnectWithoutRegistrationsInput = {
@@ -369,6 +628,10 @@ export type AlumniEventUpdateWithoutRegistrationsInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutEventsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutEventsNestedInput
 }
 
 export type AlumniEventUncheckedUpdateWithoutRegistrationsInput = {
@@ -377,6 +640,152 @@ export type AlumniEventUncheckedUpdateWithoutRegistrationsInput = {
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AlumniEventCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutEventsInput
+  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
+}
+
+export type AlumniEventUncheckedCreateWithoutUniversityInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
+}
+
+export type AlumniEventCreateOrConnectWithoutUniversityInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  create: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput>
+}
+
+export type AlumniEventCreateManyUniversityInputEnvelope = {
+  data: Prisma.AlumniEventCreateManyUniversityInput | Prisma.AlumniEventCreateManyUniversityInput[]
+  skipDuplicates?: boolean
+}
+
+export type AlumniEventUpsertWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  update: Prisma.XOR<Prisma.AlumniEventUpdateWithoutUniversityInput, Prisma.AlumniEventUncheckedUpdateWithoutUniversityInput>
+  create: Prisma.XOR<Prisma.AlumniEventCreateWithoutUniversityInput, Prisma.AlumniEventUncheckedCreateWithoutUniversityInput>
+}
+
+export type AlumniEventUpdateWithWhereUniqueWithoutUniversityInput = {
+  where: Prisma.AlumniEventWhereUniqueInput
+  data: Prisma.XOR<Prisma.AlumniEventUpdateWithoutUniversityInput, Prisma.AlumniEventUncheckedUpdateWithoutUniversityInput>
+}
+
+export type AlumniEventUpdateManyWithWhereWithoutUniversityInput = {
+  where: Prisma.AlumniEventScalarWhereInput
+  data: Prisma.XOR<Prisma.AlumniEventUpdateManyMutationInput, Prisma.AlumniEventUncheckedUpdateManyWithoutUniversityInput>
+}
+
+export type AlumniEventCreateManyDepartmentInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  universityId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AlumniEventUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  university?: Prisma.UniversityUpdateOneWithoutEventsNestedInput
+  registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
+}
+
+export type AlumniEventUncheckedUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type AlumniEventUncheckedUpdateManyWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  universityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AlumniEventCreateManyUniversityInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  venue: string
+  description: string
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AlumniEventUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutEventsNestedInput
+  registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
+}
+
+export type AlumniEventUncheckedUpdateWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type AlumniEventUncheckedUpdateManyWithoutUniversityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -416,6 +825,12 @@ export type AlumniEventSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   startsAt?: boolean
   venue?: boolean
   description?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
   registrations?: boolean | Prisma.AlumniEvent$registrationsArgs<ExtArgs>
   _count?: boolean | Prisma.AlumniEventCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["alumniEvent"]>
@@ -426,6 +841,12 @@ export type AlumniEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   startsAt?: boolean
   venue?: boolean
   description?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["alumniEvent"]>
 
 export type AlumniEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -434,6 +855,12 @@ export type AlumniEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   startsAt?: boolean
   venue?: boolean
   description?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["alumniEvent"]>
 
 export type AlumniEventSelectScalar = {
@@ -442,19 +869,33 @@ export type AlumniEventSelectScalar = {
   startsAt?: boolean
   venue?: boolean
   description?: boolean
+  universityId?: boolean
+  departmentId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type AlumniEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "startsAt" | "venue" | "description", ExtArgs["result"]["alumniEvent"]>
+export type AlumniEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "startsAt" | "venue" | "description" | "universityId" | "departmentId" | "createdAt" | "updatedAt", ExtArgs["result"]["alumniEvent"]>
 export type AlumniEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
   registrations?: boolean | Prisma.AlumniEvent$registrationsArgs<ExtArgs>
   _count?: boolean | Prisma.AlumniEventCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type AlumniEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type AlumniEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type AlumniEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
+}
+export type AlumniEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  university?: boolean | Prisma.AlumniEvent$universityArgs<ExtArgs>
+  department?: boolean | Prisma.AlumniEvent$departmentArgs<ExtArgs>
+}
 
 export type $AlumniEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AlumniEvent"
   objects: {
+    university: Prisma.$UniversityPayload<ExtArgs> | null
+    department: Prisma.$DepartmentPayload<ExtArgs> | null
     registrations: Prisma.$EventRegistrationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -463,6 +904,10 @@ export type $AlumniEventPayload<ExtArgs extends runtime.Types.Extensions.Interna
     startsAt: Date
     venue: string
     description: string
+    universityId: string | null
+    departmentId: string | null
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["alumniEvent"]>
   composites: {}
 }
@@ -857,6 +1302,8 @@ readonly fields: AlumniEventFieldRefs;
  */
 export interface Prisma__AlumniEventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  university<T extends Prisma.AlumniEvent$universityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AlumniEvent$universityArgs<ExtArgs>>): Prisma.Prisma__UniversityClient<runtime.Types.Result.GetResult<Prisma.$UniversityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  department<T extends Prisma.AlumniEvent$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AlumniEvent$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   registrations<T extends Prisma.AlumniEvent$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AlumniEvent$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -892,6 +1339,10 @@ export interface AlumniEventFieldRefs {
   readonly startsAt: Prisma.FieldRef<"AlumniEvent", 'DateTime'>
   readonly venue: Prisma.FieldRef<"AlumniEvent", 'String'>
   readonly description: Prisma.FieldRef<"AlumniEvent", 'String'>
+  readonly universityId: Prisma.FieldRef<"AlumniEvent", 'String'>
+  readonly departmentId: Prisma.FieldRef<"AlumniEvent", 'String'>
+  readonly createdAt: Prisma.FieldRef<"AlumniEvent", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"AlumniEvent", 'DateTime'>
 }
     
 
@@ -1146,6 +1597,10 @@ export type AlumniEventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.AlumniEventCreateManyInput | Prisma.AlumniEventCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlumniEventIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1216,6 +1671,10 @@ export type AlumniEventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many AlumniEvents to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlumniEventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1282,6 +1741,44 @@ export type AlumniEventDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many AlumniEvents to delete.
    */
   limit?: number
+}
+
+/**
+ * AlumniEvent.university
+ */
+export type AlumniEvent$universityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the University
+   */
+  select?: Prisma.UniversitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the University
+   */
+  omit?: Prisma.UniversityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UniversityInclude<ExtArgs> | null
+  where?: Prisma.UniversityWhereInput
+}
+
+/**
+ * AlumniEvent.department
+ */
+export type AlumniEvent$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Department
+   */
+  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Department
+   */
+  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentInclude<ExtArgs> | null
+  where?: Prisma.DepartmentWhereInput
 }
 
 /**

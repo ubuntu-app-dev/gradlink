@@ -13,12 +13,18 @@ type Decision = "approved" | "rejected";
 const btn =
   "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,transform] duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
-/** The coordinator compares the diploma with the record, point by point, before Approve unlocks. */
-const checklist = [
+/** The coordinator confirms it's really the graduate, point by point, before Approve unlocks. */
+const diplomaChecklist = [
   "Name matches the record",
   "Program matches the record",
   "Graduation year matches the record",
 ];
+/** Without a document: the coordinator confirms through the registrar's contact on file or their own knowledge. */
+const contactChecklist = [
+  "I confirmed it's them (for example by contacting them through the record's contact details)",
+  "The email they registered with belongs to them",
+];
+const checklistFor = (c: PendingClaim) => (c.diploma ? diplomaChecklist : contactChecklist);
 
 export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
   const [decided, setDecided] = useState<Record<string, Decision>>({});
@@ -33,7 +39,11 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
   const [error, setError] = useState<string | null>(null);
 
   const waiting = initial.filter((c) => !decided[c.id]).length;
-  const checked = (id: string) => checks[id] ?? checklist.map(() => false);
+  const lengthOf = (id: string) => {
+    const claim = initial.find((c) => c.id === id);
+    return claim ? checklistFor(claim).length : 0;
+  };
+  const checked = (id: string) => checks[id] ?? Array.from({ length: lengthOf(id) }, () => false);
   const allChecked = (id: string) => checked(id).every(Boolean);
 
   function toggle(id: string, index: number) {
@@ -197,10 +207,10 @@ export function ClaimReviewList({ initial }: { initial: PendingClaim[] }) {
                 <div className="mt-5 space-y-5">
                   <fieldset>
                     <legend className="mb-2 text-sm font-medium">
-                      Compare the diploma with the record
+                      {c.diploma ? "Compare the diploma with the record" : "Before approving"}
                     </legend>
                     <div className="space-y-2">
-                      {checklist.map((label, index) => (
+                      {checklistFor(c).map((label, index) => (
                         <label
                           key={label}
                           className="flex items-center gap-3 text-sm"

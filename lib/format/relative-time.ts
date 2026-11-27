@@ -14,3 +14,20 @@ export function formatAgo(iso: string, now: number) {
   const years = Math.floor(months / 12);
   return `${years} ${years === 1 ? "year" : "years"} ago`;
 }
+
+export function shortDate(iso: string | Date) {
+  const date = iso instanceof Date ? iso : new Date(iso);
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+/** An ISO time as the value a <input type="datetime-local"> expects, in the browser's own time zone. */
+export function toDateTimeLocal(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}

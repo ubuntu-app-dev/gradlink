@@ -53,6 +53,13 @@ enum ClaimAttemptOutcome {
   REVIEW_REQUESTED
 }
 
+/// Whether a department coordinator's post has been approved by the university coordinator.
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 enum DocumentScanStatus {
   PENDING
   CLEAN
@@ -63,10 +70,14 @@ model Department {
   id           String      @id @default(cuid())
   name         String      @unique
   active       Boolean     @default(true)
+  universityId String?
+  university   University? @relation(fields: [universityId], references: [id])
   programs     Program[]
   graduates    Graduate[]
   coordinators User[]
   announcements Announcement[]
+  jobPostings  JobPosting[]
+  events       AlumniEvent[]
 }
 
 model Program {
@@ -89,6 +100,7 @@ model User {
   consentedAt     DateTime? // Data Privacy Act consent given at registration
   consentVersion  String?   // which privacy notice they agreed to
   sessionVersion  Int       @default(0) // raised when the password changes, which signs out every other device
+  mustChangePassword Boolean @default(false) // set when a university coordinator issues a temporary password
   departmentId    String?   // set for department coordinators
   department      Department? @relation(fields: [departmentId], references: [id])
   createdAt       DateTime    @default(now())
@@ -99,6 +111,10 @@ model User {
   reviewsDecided   ClaimReview[] @relation("ReviewDecider")
   notifications    Notification[]
   notificationPreference NotificationPreference?
+  announcementsCreated  Announcement[] @relation("AnnouncementCreator")
+  announcementsReviewed Announcement[] @relation("AnnouncementReviewer")
+  jobsCreated           JobPosting[]   @relation("JobCreator")
+  jobsReviewed          JobPosting[]   @relation("JobReviewer")
 }
 
 /// A graduate record, loaded by the registrar BEFORE the person has an account.
@@ -183,6 +199,7 @@ model ClaimDocument {
   reviewId    String?            // set when the registration is submitted; unattached uploads are purged after 24 hours
   review      ClaimReview?       @relation(fields: [reviewId], references: [id])
   storageKey  String             @unique // random, never contains the student's name or number
+  fileName    String             // original filename for display
   mimeType    String             // verified from the file's bytes, not trusted from the browser
   sizeBytes   Int
   scanStatus  DocumentScanStatus @default(PENDING)
@@ -307,9 +324,23 @@ model Announcement {
   scope        AnnouncementScope
   departmentId String?           // set when scope is DEPARTMENT
   department   Department?       @relation(fields: [departmentId], references: [id])
-  publishedAt  DateTime          @default(now())
+  universityId String?
+  university   University?       @relation(fields: [universityId], references: [id])
+  publishedAt  DateTime?         // null = draft, future = scheduled, past = published
+  archivedAt   DateTime?         // when archived
+  // Department posts need the university coordinator's approval before graduates see them.
+  approvalStatus ApprovalStatus  @default(APPROVED)
+  createdById  String?
+  createdBy    User?             @relation("AnnouncementCreator", fields: [createdById], references: [id])
+  reviewedById String?
+  reviewedBy   User?             @relation("AnnouncementReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  reviewNote   String?           // shown to the department coordinator when rejected
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
 
   @@index([scope, publishedAt])
+  @@index([approvalStatus, createdAt])
 }
 
 model Notification {
@@ -324,17 +355,31 @@ model Notification {
 }
 
 model JobPosting {
-  id       String     @id @default(cuid())
-  title    String
-  company  String
-  location String
-  industry String
-  applyUrl String
-  postedAt DateTime   @default(now())
-  active   Boolean    @default(true)
-  saved    SavedJob[]
+  id        String     @id @default(cuid())
+  title     String
+  company   String
+  location  String
+  industry  String
+  applyUrl  String
+  universityId String?
+  university University? @relation(fields: [universityId], references: [id])
+  departmentId String?     // set when a department coordinator posted it; null = university-wide
+  department   Department? @relation(fields: [departmentId], references: [id])
+  approvalStatus ApprovalStatus @default(APPROVED)
+  createdById  String?
+  createdBy    User?       @relation("JobCreator", fields: [createdById], references: [id])
+  reviewedById String?
+  reviewedBy   User?       @relation("JobReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  reviewNote   String?
+  postedAt  DateTime   @default(now())
+  active    Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  saved     SavedJob[]
 
   @@index([active, postedAt])
+  @@index([approvalStatus, createdAt])
 }
 
 model SavedJob {
@@ -353,6 +398,12 @@ model AlumniEvent {
   startsAt      DateTime
   venue         String
   description   String
+  universityId  String?
+  university    University?         @relation(fields: [universityId], references: [id])
+  departmentId  String?             // set when a department coordinator created it; null = university-wide
+  department    Department?         @relation(fields: [departmentId], references: [id])
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
   registrations EventRegistration[]
 
   @@index([startsAt])
@@ -389,4 +440,14 @@ model AuditLog {
 
   @@index([entity, entityId])
   @@index([actorId, createdAt])
+}
+
+model University {
+  id           String     @id @default(cuid())
+  name         String     @unique
+  active       Boolean    @default(true)
+  departments  Department[]
+  announcements Announcement[]
+  events       AlumniEvent[]
+  jobPostings  JobPosting[]
 }
